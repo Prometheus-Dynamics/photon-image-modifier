@@ -11,8 +11,9 @@ description = "PhotonVision 2027, Styx + Eidos backend: the linuxarm64 jar with 
 
 [sources.photonvision]
 git = "https://github.com/Prometheus-Dynamics/photonvision.git"
-# TODO (coordinator to confirm): HEAD of the port branch pv2027-next-port-20261129 (de9ebc52). Replaces the old d02b9083.
-ref = "de9ebc52df395b1a3986321cc3588b463e1836a6"
+# The PhotonVision port commit (pv2027-next-port-20261129, full hash). Replaces the old d02b9083. The lock records
+# only this hash; a clone on this machine is supplied to gaia with --git-local, never written here.
+ref = "3138b6a42f96a0896ccb3da89357b2f85ee52607"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
