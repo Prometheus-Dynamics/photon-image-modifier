@@ -38,7 +38,13 @@ $(GRADLE_HOME)/.ran:
 	curl -sSfL -o $(CURDIR)/gradle-9.4.1-bin.zip https://services.gradle.org/distributions/gradle-9.4.1-bin.zip
 	test "$$(sha256sum $(CURDIR)/gradle-9.4.1-bin.zip | cut -d' ' -f1)" = "$(GRADLE_DIST_SHA256)"
 	cp -a $(PV) $(CURDIR)/pv
+	# 1. Install the WPILib toolchain (a real run: it is needed on disk).
 	cd $(CURDIR)/pv && GRADLE_USER_HOME=$(GRADLE_HOME) ./gradlew --no-daemon --project-cache-dir $(CURDIR)/project-cache \
+		-I $(SRC)/resolve-all.gradle -PArchOverride=linuxarm64 -PstyxBackend=true installArm64Toolchain
+	# 2. Drive the jar step's own task graph in dry run (-m): nothing compiles, but the task graph is built, and
+	#    resolve-all.gradle resolves every configuration of it at taskGraph.whenReady (uberheaders included, which
+	#    the JNI compile reads for cscore-cpp's headers zip).
+	cd $(CURDIR)/pv && GRADLE_USER_HOME=$(GRADLE_HOME) ./gradlew --no-daemon -m --project-cache-dir $(CURDIR)/project-cache \
 		-I $(SRC)/resolve-all.gradle -PArchOverride=linuxarm64 -PstyxBackend=true \
 		installArm64Toolchain :photon-targeting:jar :photon-server:shadowJar
 	touch $@
@@ -52,6 +58,8 @@ $(OUT)/maven: $(GRADLE_HOME)/.ran
 		done
 	find $@ -exec touch -h -d @0 {} +
 	find $@ -name '*.pom' | grep -q .
+	# Guard: the jar's JNI compile reads cscore-cpp's headers zip offline. A missing one fails here, not at the jar step.
+	test -f $@/org/wpilib/cscore/cscore-cpp/2027.0.0-alpha-7/cscore-cpp-2027.0.0-alpha-7-headers.zip || { echo 'prefetch: cscore-cpp-2027.0.0-alpha-7-headers.zip is missing from maven/' >&2; exit 1; }
 
 $(OUT)/wrapper: $(GRADLE_HOME)/.ran
 	mkdir -p $@

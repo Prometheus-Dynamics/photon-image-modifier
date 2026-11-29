@@ -292,12 +292,12 @@ commit = "7543730c9fa9c9621aaab5b37b9fbbe3f654269f"
 [source."photonvision.prefetch"]
 kind = "fixed"
 inputs = "sha256:4085fdd71703ded633320a99c958aafbda3a5d6d7c67d95e2affc04269a6cf96"
-digest = "sha256:23f85beff293a187d3f3631e9838eecf8408411b8b6cf450efe0fe08f1a67ff0"
+digest = "sha256:5cc5021444f346356f2cb75f70c3f1cb5a6a6dabc956fbbda684678a6f239e14"
 
 [source."photonvision.prefetch-make"]
 kind = "tree"
 path = "components/photonvision/prefetch"
-digest = "sha256:a78dc2ce20473e92056a4a68a9d6fe47703cb2c881057d70f66e88712fa56ccf"
+digest = "sha256:d602f01c6c737ac902c009f3e55f5d8514e54c7fe16be50534cc327f9c28da80"
 
 [source."photonvision.recipe"]
 kind = "tree"
