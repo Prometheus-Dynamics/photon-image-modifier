@@ -14,10 +14,10 @@ name = "photonvision-jre"
 description = "Minimal Java 25 runtime for PhotonVision, jlink'd from Temurin's prebuilt aarch64 jmods, at /usr/lib/jvm with /usr/bin/java"
 
 [sources.jmods]
-download = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4%2B1/OpenJDK25U-jmods_aarch64_linux_hotspot_25.0.4.1_1.tar.gz"
+download = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jmods_aarch64_linux_hotspot_25.0.4.1_1.tar.gz"
 
 [sources.host-jdk]
-download = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4%2B1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz"
+download = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz"
 
 [build]
 builder = "command"
