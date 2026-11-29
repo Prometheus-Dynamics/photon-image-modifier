@@ -9,7 +9,7 @@ version = 1
 name = "photonvision"
 description = "PhotonVision 2027, Styx + Eidos backend: the linuxarm64 jar with libphotonstyx.so bundled, its unit and drop-in, and its user"
 
-[sources.src]
+[sources.photonvision]
 git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 # TODO (coordinator to confirm): HEAD of the port branch pv2027-next-port-20261129 (de9ebc52). Replaces the old d02b9083.
 ref = "de9ebc52df395b1a3986321cc3588b463e1836a6"
@@ -25,13 +25,24 @@ ref = "094b9cae5534e349fbf13add689180ab8d2d112f"
 image = { dockerfile = "../../../docker/build-styx/Dockerfile", context = "../../../docker/build-styx" }
 platform = "host"
 
-# GAP (Gaia f8eaae7c): builder "command" cannot take a program, args or env from this file. Its node gaia.build.command
-# takes inputs store, bwrap, image, inputs, command, outputs; a setting must be a bool, int, float, string or list, so
-# `command` (a struct) is not settable: plan refuses `build.settings.env` with "gaia.build.command has no input `env`".
-# The step needs the PhotonVision jar (gradle with -PstyxBackend; the script is raze/scripts/build-photonvision-jar.sh, EIDOS_PATH=the Eidos source, PHOTONVISION_STYX=1). Until Gaia gives components a command builder with a settable program and args, this builds nothing.
+[sources.recipe]
+path = "build"
+
+# The dependency prefetch: its own Makefile (network = true), locked as a fixed digest; its output is mounted at
+# /deps/prefetch in the jar build (maven/ and pnpm-store/, both byte-stable).
+[sources.prefetch-make]
+path = "prefetch"
+
+[prefetch]
+builder = "make"
+source = "prefetch-make"
+network = true
+
+# The jar: the Makefile in build/ runs Gradle offline against /deps/prefetch/maven, with the PhotonVision source at
+# /deps/photonvision and Eidos at /deps/eidos (EIDOS_PATH). The root image is the in-repo Dockerfile (make is in it).
 [build]
-builder = "command"
-source = "src"
+builder = "make"
+source = "recipe"
 
 
 [[install]]

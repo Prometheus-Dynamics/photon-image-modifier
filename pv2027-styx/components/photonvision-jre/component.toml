@@ -19,26 +19,23 @@ download = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk
 [sources.host-jdk]
 download = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz"
 
-[sources.script]
-path = "script"
+[sources.recipe]
+path = "build"
 
-# A public base pinned by digest: the script needs only sh, tar and gzip, all in it.
+# The image is the in-repo Dockerfile (make and jlink's host tools are in it, with binutils-aarch64-linux-gnu).
 [sources.root]
-image = "node:24-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4"
+image = { dockerfile = "../../../docker/build-styx/Dockerfile", context = "../../../docker/build-styx" }
 platform = "host"
 
-# GAP (Gaia f8eaae7c): builder "command" cannot take a program, args or env from this file. Its node gaia.build.command
-# takes inputs store, bwrap, image, inputs, command, outputs; a setting must be a bool, int, float, string or list, so
-# `command` (a struct) is not settable: plan refuses `build.settings.env` with "gaia.build.command has no input `env`".
-# The step needs the JRE (jlink from the pinned jmods; script/build-jre.sh). Until Gaia gives components a command builder with a settable program and args, this builds nothing.
+# The JRE: the Makefile in build/ runs jlink from $(DEPS)/jmods with $(DEPS)/host-jdk, strips into $(OUT)/jre, and
+# checks the outputs with test -f.
 [build]
-builder = "command"
-source = "script"
-
+builder = "make"
+source = "recipe"
 
 # The image at /usr/lib/jvm, and the java link the unit runs.
 [[install]]
-from = "image"
+from = "jre"
 to = "/usr/lib/jvm"
 mode = "0755"
 
