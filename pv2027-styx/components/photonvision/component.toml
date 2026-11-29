@@ -21,6 +21,8 @@ git = "https://github.com/Prometheus-Dynamics/Eidos.git"
 ref = "094b9cae5534e349fbf13add689180ab8d2d112f"
 
 [sources.root]
+# BENCH-ONLY STOPGAP, not for release: a local build image with no registry digest. The reproducible fix is to build
+# it from docker/build-styx/Dockerfile in this repo; see the report for the gap.
 # TODO: the Styx build image (docker/build-styx: build image plus Rust and zig, JDK 25 for 2027). It is built
 # locally as photonvision-gaia-build-styx, so there is no registry reference here yet.
 image = "photonvision-gaia-build-styx"
@@ -45,6 +47,11 @@ mode = "0644"
 [[install]]
 from = { file = "files/photonvision.service" }
 to = "/etc/systemd/system/photonvision.service"
+mode = "0644"
+
+[[install]]
+from = { file = "files/photonvision.tmpfiles.conf" }
+to = "/usr/lib/tmpfiles.d/photonvision.conf"
 mode = "0644"
 
 [[install]]

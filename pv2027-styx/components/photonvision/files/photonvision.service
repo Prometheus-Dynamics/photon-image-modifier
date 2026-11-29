@@ -7,7 +7,9 @@ User=photonvision
 Group=photonvision
 # appdata: /data/app and /data/calibrations (raze-base IMPORT.md); orion: the comm core's socket.
 SupplementaryGroups=appdata orion
-WorkingDirectory=/opt/photonvision
+# PhotonVision keeps its config under its working directory (PathManager: user.dir + photonvision_config), so the
+# working directory is the app's own directory on /data (the read-only root is never the working directory).
+WorkingDirectory=/data/app/photonvision
 Nice=-10
 # Pinned to the big cores only on RK3588 targets (opi, rubikpi3), via their
 # photonvision.service.d overrides; most boards have no CPUs 4-7.
