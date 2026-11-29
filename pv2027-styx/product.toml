@@ -1,0 +1,22 @@
+# PhotonVision 2027 on the Styx + Eidos backend (preset pv2027-styx), an app product on the Raze base OS.
+#
+# THE PIN (TBD): `extends` follows the Atlas submodule at `atlas/`, which is pinned at cd893ab8 for this draft
+# (devices/products/raze-base). The coordinator will send the clean raze-base SHA (raze-base and raze-bench split);
+# when it lands, move the `atlas/` checkout to that SHA and run `gaia lock` again. One place to change.
+version = 1
+name = "photonvision-pv2027-styx"
+description = "PhotonVision 2027 on the Styx + Eidos backend on the Raze base OS (raze-base): the PhotonVision jar with libphotonstyx.so, its unit and drop-in, and its user"
+extends = "../atlas/devices/products/raze-base/product.toml"
+
+[components]
+photonvision = "components/photonvision/component.toml"
+photonvision-jre = "components/photonvision-jre/component.toml"
+
+# The base's image is raze-base; this adds to it (its components, its settings), and names the app image.
+[[images]]
+name = "raze-base"
+components = ["photonvision", "photonvision-jre"]
+
+[images.settings]
+id = "photonvision-pv2027-styx"
+product = "photonvision-pv2027-styx"

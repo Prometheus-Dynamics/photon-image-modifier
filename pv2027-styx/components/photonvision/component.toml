@@ -1,0 +1,68 @@
+# PhotonVision 2027 on the Styx backend, as the dev line's raze/photonvision-styx.toml ports it:
+#   - the jar: PhotonVision's Gradle build with -PstyxBackend (the jar bundles libphotonstyx.so, the photon-styx
+#     crate, built by that Gradle task), PhotonVision's own build script (raze/scripts/build-photonvision-jar.sh),
+#     with Eidos patched in through EIDOS_PATH (the dev line's raze_styx_eidos_rev 094b9cae);
+#   - the unit and the Styx drop-in (PHOTONVISION_BACKEND=styx), as the dev line installs them;
+#   - the photonvision user, per raze-base's IMPORT.md (uid 950 in os/data-owners of the app product).
+# TBD, see the report: the PhotonVision commit (below, and the dev line's d02b9083 is the OLD pin), the build image
+# (photonvision-gaia-build-styx is a local docker image, not a registry reference), and the JRE (product.toml).
+version = 1
+name = "photonvision"
+description = "PhotonVision 2027, Styx + Eidos backend: the linuxarm64 jar with libphotonstyx.so bundled, its unit and drop-in, and its user"
+
+[sources.src]
+git = "https://github.com/Prometheus-Dynamics/photonvision.git"
+# TODO (coordinator to confirm): HEAD of the port branch pv2027-next-port-20261129 (de9ebc52). Replaces the old d02b9083.
+ref = "de9ebc52df395b1a3986321cc3588b463e1836a6"
+
+[sources.eidos]
+git = "https://github.com/Prometheus-Dynamics/Eidos.git"
+# Eidos 094b9cae, the rev photon-styx pins (Cargo.lock of the port branch, Styx next 393df5db).
+ref = "094b9cae5534e349fbf13add689180ab8d2d112f"
+
+[sources.root]
+# TODO: the Styx build image (docker/build-styx: build image plus Rust and zig, JDK 25 for 2027). It is built
+# locally as photonvision-gaia-build-styx, so there is no registry reference here yet.
+image = "photonvision-gaia-build-styx"
+platform = "host"
+
+[build]
+builder = "command"
+source = "src"
+
+[build.settings]
+# TODO: the command builder's settings (program, args, env, outputs) are unverified against Gaia's gaia.build.command
+# inputs; `gaia validate` decides this, see the report.
+program = "/src/raze/scripts/build-photonvision-jar.sh"
+# TODO: PHOTONVISION_VERSION (the jar version string, the dev line used dev-v2027.0.0-alpha-2-133-gd02b9083 for the old pin): not set until the coordinator confirms the PV SHA.
+env = "PHOTONVISION_STYX=1 EIDOS_PATH=/eidos"
+
+[[install]]
+from = "photonvision-linuxarm64.jar"
+to = "/opt/photonvision/photonvision.jar"
+mode = "0644"
+
+[[install]]
+from = { file = "files/photonvision.service" }
+to = "/etc/systemd/system/photonvision.service"
+mode = "0644"
+
+[[install]]
+from = { file = "files/30-styx.conf" }
+to = "/etc/systemd/system/photonvision.service.d/30-styx.conf"
+mode = "0644"
+
+[[users]]
+name = "photonvision"
+uid = 950
+group = "photonvision"
+groups = ["appdata", "orion"]
+home = "/data/app"
+
+[[groups]]
+name = "photonvision"
+gid = 950
+
+[[services]]
+unit = "photonvision.service"
+enable = true

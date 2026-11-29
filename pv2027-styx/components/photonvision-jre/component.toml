@@ -1,0 +1,35 @@
+# The PhotonVision JRE: a minimal Java 25 runtime, jlink'd from Eclipse Temurin's prebuilt aarch64 jmods (the dev
+# line's raze/assets/buildroot/external/package/photonvision-jre, same modules and same removals). Installed at
+# /usr/lib/jvm with /usr/bin/java, which the photonvision unit runs.
+#
+# Pins (upstream .sha256 values from https://api.adoptium.net/v3/assets/release_name/eclipse/jdk-25.0.4.1%2B1,
+# copied from the dev line's photonvision-jre.hash). The lock records each download's digest; the lock must match:
+#   OpenJDK25U-jmods_aarch64_linux_hotspot_25.0.4.1_1.tar.gz   ffd6173fa4cb625b1649f68d9ca260ca5319c312a45d1cd5781664253d249b81
+#   OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz        dbb698396d478e7fa2b1e50f4103324b2a99b90569ee27c33f2261f9215cf41e  (host JDK, x86_64 build host)
+#   OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.4.1_1.tar.gz    69df11a02cfa3ef7d7ca645e03edce6778ec090e100f6ae2b42097865730ac52  (host JDK, aarch64 build host)
+# TBD: the build host is not named here. Gaia's build step (builder "command") is unverified against this
+# component until `gaia lock` and `gaia plan` can run; see the report.
+version = 1
+name = "photonvision-jre"
+description = "Minimal Java 25 runtime for PhotonVision, jlink'd from Temurin's prebuilt aarch64 jmods, at /usr/lib/jvm with /usr/bin/java"
+
+[sources.jmods]
+download = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4%2B1/OpenJDK25U-jmods_aarch64_linux_hotspot_25.0.4.1_1.tar.gz"
+
+[sources.host-jdk]
+download = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4%2B1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz"
+
+[build]
+builder = "command"
+source = "jmods"
+
+# jlink from the host JDK with the modules PhotonVision needs (the dev line's list, from jdeps on the 2027 jar);
+# the strip of the target natives and the removal list are the dev line's. Commands and the build image are TBD.
+[build.settings]
+program = "/bin/sh"
+env = "PHOTONVISION_JRE_COMPRESS=zip-0"
+
+[[install]]
+from = "image"
+to = "/usr/lib/jvm"
+mode = "0755"
