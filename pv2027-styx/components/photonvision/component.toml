@@ -4,8 +4,7 @@
 #     with Eidos patched in through EIDOS_PATH (the dev line's raze_styx_eidos_rev 094b9cae);
 #   - the unit and the Styx drop-in (PHOTONVISION_BACKEND=styx), as the dev line installs them;
 #   - the photonvision user, per raze-base's IMPORT.md (uid 950 in os/data-owners of the app product).
-# TBD, see the report: the PhotonVision commit (below, and the dev line's d02b9083 is the OLD pin), the build image
-# (photonvision-gaia-build-styx is a local docker image, not a registry reference), and the JRE (product.toml).
+# TBD: the PhotonVision commit (below; the dev line's d02b9083 is the OLD pin).
 version = 1
 name = "photonvision"
 description = "PhotonVision 2027, Styx + Eidos backend: the linuxarm64 jar with libphotonstyx.so bundled, its unit and drop-in, and its user"
@@ -21,23 +20,19 @@ git = "https://github.com/Prometheus-Dynamics/Eidos.git"
 ref = "094b9cae5534e349fbf13add689180ab8d2d112f"
 
 [sources.root]
-# BENCH-ONLY STOPGAP, not for release: a local build image with no registry digest. The reproducible fix is to build
-# it from docker/build-styx/Dockerfile in this repo; see the report for the gap.
-# TODO: the Styx build image (docker/build-styx: build image plus Rust and zig, JDK 25 for 2027). It is built
-# locally as photonvision-gaia-build-styx, so there is no registry reference here yet.
-image = "photonvision-gaia-build-styx"
+# Built from docker/build-styx/Dockerfile in this repo (Gaia's dockerfile image source). The only FROM is the public
+# node:24-trixie-slim pinned by digest. The context holds only that Dockerfile.
+image = { dockerfile = "../../../docker/build-styx/Dockerfile", context = "../../../docker/build-styx" }
 platform = "host"
 
+# GAP (Gaia f8eaae7c): builder "command" cannot take a program, args or env from this file. Its node gaia.build.command
+# takes inputs store, bwrap, image, inputs, command, outputs; a setting must be a bool, int, float, string or list, so
+# `command` (a struct) is not settable: plan refuses `build.settings.env` with "gaia.build.command has no input `env`".
+# The step needs the PhotonVision jar (gradle with -PstyxBackend; the script is raze/scripts/build-photonvision-jar.sh, EIDOS_PATH=the Eidos source, PHOTONVISION_STYX=1). Until Gaia gives components a command builder with a settable program and args, this builds nothing.
 [build]
 builder = "command"
 source = "src"
 
-[build.settings]
-# TODO: the command builder's settings (program, args, env, outputs) are unverified against Gaia's gaia.build.command
-# inputs; `gaia validate` decides this, see the report.
-program = "/src/raze/scripts/build-photonvision-jar.sh"
-# TODO: PHOTONVISION_VERSION (the jar version string, the dev line used dev-v2027.0.0-alpha-2-133-gd02b9083 for the old pin): not set until the coordinator confirms the PV SHA.
-env = "PHOTONVISION_STYX=1 EIDOS_PATH=/eidos"
 
 [[install]]
 from = "photonvision-linuxarm64.jar"
