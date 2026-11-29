@@ -18,6 +18,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         bash bc binutils bison build-essential bzip2 ca-certificates ccache cmake cpio curl diffutils file \
         findutils flex gawk git gzip make mtools ninja-build openjdk-25-jdk-headless patch perl pkg-config \
+        binutils-aarch64-linux-gnu \
         python3 python3-venv rsync sed tar unzip wget xz-utils \
     && rm -rf /var/lib/apt/lists/*
 
