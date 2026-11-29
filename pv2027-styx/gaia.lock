@@ -4,7 +4,7 @@ version = 1
 [source."extends.raze-base"]
 kind = "product"
 path = "../atlas/devices/products/raze-base/product.toml"
-digest = "sha256:4d394382d2ddd78a83263d448cdc66ee9100a3f28948c0cef923fc5c5bc4d516"
+digest = "sha256:28419c667fcc527121e5722e0abfe1793d76ca8da86678bdc749ebe0fc8f981a"
 
 [source."lemnos-ctl.root"]
 kind = "image"
@@ -255,15 +255,15 @@ kind = "download"
 url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jmods_aarch64_linux_hotspot_25.0.4.1_1.tar.gz"
 digest = "sha256:ffd6173fa4cb625b1649f68d9ca260ca5319c312a45d1cd5781664253d249b81"
 
-[source."photonvision-jre.root"]
-kind = "image"
-reference = "node:24-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4"
-digest = "sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4"
-
-[source."photonvision-jre.script"]
+[source."photonvision-jre.recipe"]
 kind = "tree"
-path = "components/photonvision-jre/script"
-digest = "sha256:56916944b2339dd7ab9e022964a83fbe628eebb2b760cfc251f64ccde1069211"
+path = "components/photonvision-jre/build"
+digest = "sha256:83a2250da75acda4cabd497fe8067070d9161f8633c15bbf6be052f4b1284c41"
+
+[source."photonvision-jre.root"]
+kind = "dockerfile"
+path = "../docker/build-styx/Dockerfile"
+digest = "sha256:d5acb58378a6f21a2a6de82c4e46b674e2e212a2b840d6515e95e44f0f547d9d"
 
 [source."photonvision-pv2027-styx.buildroot"]
 kind = "git"
@@ -277,16 +277,31 @@ url = "https://github.com/Prometheus-Dynamics/Eidos.git"
 ref = "094b9cae5534e349fbf13add689180ab8d2d112f"
 commit = "094b9cae5534e349fbf13add689180ab8d2d112f"
 
+[source."photonvision.photonvision"]
+kind = "git"
+url = "https://github.com/Prometheus-Dynamics/photonvision.git"
+ref = "3138b6a42f96a0896ccb3da89357b2f85ee52607"
+commit = "3138b6a42f96a0896ccb3da89357b2f85ee52607"
+
+[source."photonvision.prefetch"]
+kind = "fixed"
+inputs = "sha256:cde3c154fb7861a3c6383d5fbac1e5401fce216234dadb875f57a16e2ef8339b"
+digest = "sha256:2c17824d35bd7ec0f0ac993cc73a3b033edf690d3e3e74191ba8cfd6bf9d73c4"
+
+[source."photonvision.prefetch-make"]
+kind = "tree"
+path = "components/photonvision/prefetch"
+digest = "sha256:569cfe1019ea5b12897c7311f603a6bb8532dbd0da2dbcd6c2332c8f81fb9f76"
+
+[source."photonvision.recipe"]
+kind = "tree"
+path = "components/photonvision/build"
+digest = "sha256:56929e8b77b2df3dea5bc62443c4b5aab8ae8586a12f0c9e38b50a8883071c69"
+
 [source."photonvision.root"]
 kind = "dockerfile"
 path = "../docker/build-styx/Dockerfile"
 digest = "sha256:d5acb58378a6f21a2a6de82c4e46b674e2e212a2b840d6515e95e44f0f547d9d"
-
-[source."photonvision.src"]
-kind = "git"
-url = "https://github.com/Prometheus-Dynamics/photonvision.git"
-ref = "de9ebc52df395b1a3986321cc3588b463e1836a6"
-commit = "de9ebc52df395b1a3986321cc3588b463e1836a6"
 
 [source."raze-lemnos-board.lemnos"]
 kind = "git"

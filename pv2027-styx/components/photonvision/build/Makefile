@@ -6,10 +6,6 @@
 # Read-only source (see ../prefetch/Makefile): Gradle runs in a copy under the build dir, with its project cache
 # there too, for the errors "Could not open file hash cache (/deps/photonvision/.gradle/...)" and "Could not create
 # problems-report directory '/deps/photonvision/build/reports/problems'".
-# Interim: the make sandbox's PATH is /usr/bin:/bin, and the image's node and pnpm live in /usr/local/bin. Remove this
-# line when Gaia's make builder inherits the image config's Env (being built now); Gaia reserves PATH, so it is not
-# declared in component.toml.
-export PATH := /usr/local/bin:$(PATH)
 OUT ?= /work/out
 DEPS ?= /deps
 PV := $(DEPS)/photonvision

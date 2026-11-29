@@ -12,10 +12,6 @@
 # build/reports into the project dir, so it fails with "Could not open file hash cache (/deps/photonvision/.gradle/...)"
 # and "Could not create problems-report directory '/deps/photonvision/build/reports/problems'". Gradle therefore runs
 # in a copy under the build dir, with its project cache under the build dir too.
-# Interim: the make sandbox's PATH is /usr/bin:/bin, and the image's node and pnpm live in /usr/local/bin. Remove this
-# line when Gaia's make builder inherits the image config's Env (being built now); Gaia reserves PATH, so it is not
-# declared in component.toml.
-export PATH := /usr/local/bin:$(PATH)
 OUT ?= /work/out
 DEPS ?= /deps
 PV := $(DEPS)/photonvision
@@ -37,6 +33,8 @@ $(OUT)/maven:
 	find $@ -name '*.pom' | grep -q .
 
 $(OUT)/pnpm-store:
-	cd $(PV) && pnpm fetch --frozen-lockfile --store-dir $@
+	# pnpm writes its lockfile into the project dir, which is read-only (Gaia mounts sources read-only):
+	# "[EROFS] EROFS: read-only file system, open '/deps/photonvision/.pnpm-lock.yaml.*.tmp'". So it fetches from a copy.
+	cp -a $(PV) $(CURDIR)/pvp && cd $(CURDIR)/pvp && pnpm fetch --frozen-lockfile --store-dir $@
 	find $@ \( -name '.modules.yaml' -o -name '*.lock' -o -name 'pnpm-lock.yaml' \) -delete
 	find $@ -exec touch -h -d @0 {} +
