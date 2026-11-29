@@ -11,14 +11,16 @@ description = "PhotonVision 2027, Styx + Eidos backend: the linuxarm64 jar with 
 
 [sources.photonvision]
 git = "https://github.com/Prometheus-Dynamics/photonvision.git"
-# The PhotonVision port commit (pv2027-next-port-20261129, full hash). Replaces the old d02b9083. The lock records
-# only this hash; a clone on this machine is supplied to gaia with --git-local, never written here.
-ref = "3138b6a42f96a0896ccb3da89357b2f85ee52607"
+# The PhotonVision port's final head (pv2027-next-port-20261129, full hash): Cargo.lock regenerated from git, Eidos
+# 1e1d0a3c, Styx 48186131, Lemnos 1a89c101. Replaces the old d02b9083. The lock records only this hash; a clone on
+# this machine is supplied to gaia with --git-local, never written here.
+ref = "7543730c9fa9c9621aaab5b37b9fbbe3f654269f"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
-# Eidos 094b9cae, the rev photon-styx pins (Cargo.lock of the port branch, Styx next 393df5db).
-ref = "094b9cae5534e349fbf13add689180ab8d2d112f"
+# Eidos 1e1d0a3c (on GitHub Eidos next), the rev the port's Cargo.lock pins. Used directly, not only through PV's
+# Cargo.lock: photon-styx/tools/build.sh patches these crates from EIDOS_PATH (this source) with cargo --config.
+ref = "1e1d0a3c84db7b859bce9f18b7410915a45d5d21"
 
 [sources.root]
 # Built from docker/build-styx/Dockerfile in this repo (Gaia's dockerfile image source). The only FROM is the public

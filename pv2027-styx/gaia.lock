@@ -274,18 +274,18 @@ commit = "d5180309b1b66ef3b8eaccca70ad69be8e0729a1"
 [source."photonvision.eidos"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Eidos.git"
-ref = "094b9cae5534e349fbf13add689180ab8d2d112f"
-commit = "094b9cae5534e349fbf13add689180ab8d2d112f"
+ref = "1e1d0a3c84db7b859bce9f18b7410915a45d5d21"
+commit = "1e1d0a3c84db7b859bce9f18b7410915a45d5d21"
 
 [source."photonvision.photonvision"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/photonvision.git"
-ref = "3138b6a42f96a0896ccb3da89357b2f85ee52607"
-commit = "3138b6a42f96a0896ccb3da89357b2f85ee52607"
+ref = "7543730c9fa9c9621aaab5b37b9fbbe3f654269f"
+commit = "7543730c9fa9c9621aaab5b37b9fbbe3f654269f"
 
 [source."photonvision.prefetch"]
 kind = "fixed"
-inputs = "sha256:cde3c154fb7861a3c6383d5fbac1e5401fce216234dadb875f57a16e2ef8339b"
+inputs = "sha256:a558507506804cc5c46d581bfee27f60245158dba79aab8b54b1cc1aa5d13a37"
 digest = "sha256:2c17824d35bd7ec0f0ac993cc73a3b033edf690d3e3e74191ba8cfd6bf9d73c4"
 
 [source."photonvision.prefetch-make"]
