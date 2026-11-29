@@ -3,6 +3,9 @@
 # -PstyxBackend=true bundles libphotonstyx.so (photon-styx, built by the Gradle task), with Eidos through EIDOS_PATH
 # (the dev line's raze/scripts/build-photonvision-jar.sh).
 # Output: $(OUT)/photonvision-linuxarm64.jar.
+# Read-only source (see ../prefetch/Makefile): Gradle runs in a copy under the build dir, with its project cache
+# there too, for the errors "Could not open file hash cache (/deps/photonvision/.gradle/...)" and "Could not create
+# problems-report directory '/deps/photonvision/build/reports/problems'".
 OUT ?= /work/out
 DEPS ?= /deps
 PV := $(DEPS)/photonvision
@@ -15,7 +18,7 @@ all: $(OUT)/photonvision-linuxarm64.jar
 
 $(OUT)/photonvision-linuxarm64.jar:
 	mkdir -p $(OUT)
-	cd $(PV) && GRADLE_USER_HOME=$(CURDIR)/gradle-home ./gradlew --offline --no-daemon -PArchOverride=linuxarm64 -PstyxBackend=true \
+	cp -a $(PV) $(CURDIR)/pv && cd $(CURDIR)/pv && GRADLE_USER_HOME=$(CURDIR)/gradle-home ./gradlew --offline --no-daemon --project-cache-dir $(CURDIR)/project-cache -PArchOverride=linuxarm64 -PstyxBackend=true \
 		-PmavenOfflineRepo=$(PREFETCH)/maven installArm64Toolchain :photon-targeting:jar :photon-server:shadowJar
-	cp $(PV)/photon-server/build/libs/photonvision-*-linuxarm64.jar $@
+	cp $(CURDIR)/pv/photon-server/build/libs/photonvision-*-linuxarm64.jar $@
 	unzip -l $@ | grep -q 'web/docs/index.html' || { echo 'photonvision jar has no web/docs/index.html' >&2; exit 1; }

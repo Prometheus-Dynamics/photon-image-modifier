@@ -8,6 +8,10 @@
 #   pnpm-store/  the pnpm store from `pnpm fetch`, without .modules.yaml and lock files
 # Every file's mtime is 0, so the same inputs give the same bytes. Gradle's scratch home is in the build directory
 # ($(CURDIR)), which Gaia drops, so nothing but the two trees is kept.
+# Read-only source: Gaia mounts /deps/photonvision read-only (on purpose). Gradle writes its project cache and
+# build/reports into the project dir, so it fails with "Could not open file hash cache (/deps/photonvision/.gradle/...)"
+# and "Could not create problems-report directory '/deps/photonvision/build/reports/problems'". Gradle therefore runs
+# in a copy under the build dir, with its project cache under the build dir too.
 OUT ?= /work/out
 DEPS ?= /deps
 PV := $(DEPS)/photonvision
@@ -17,7 +21,7 @@ all: $(OUT)/maven $(OUT)/pnpm-store
 
 $(OUT)/maven:
 	mkdir -p $(SCRATCH)
-	cd $(PV) && GRADLE_USER_HOME=$(SCRATCH) ./gradlew --no-daemon -PArchOverride=linuxarm64 -PstyxBackend=true \
+	cp -a $(PV) $(CURDIR)/pv && cd $(CURDIR)/pv && GRADLE_USER_HOME=$(SCRATCH) ./gradlew --no-daemon --project-cache-dir $(CURDIR)/project-cache -PArchOverride=linuxarm64 -PstyxBackend=true \
 		installArm64Toolchain :photon-targeting:jar :photon-server:shadowJar
 	mkdir -p $@
 	cd $(SCRATCH)/caches/modules-2/files-2.1 && find . -type f \( -name '*.jar' -o -name '*.pom' -o -name '*.module' \) | sort | \
