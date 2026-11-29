@@ -32,6 +32,7 @@ platform = "host"
 [build]
 builder = "make"
 source = "recipe"
+outputs = ["jre"]
 
 # The image at /usr/lib/jvm, and the java link the unit runs.
 [[install]]

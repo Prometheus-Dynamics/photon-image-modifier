@@ -37,12 +37,14 @@ path = "prefetch"
 builder = "make"
 source = "prefetch-make"
 network = true
+outputs = ["maven", "pnpm-store"]
 
 # The jar: the Makefile in build/ runs Gradle offline against /deps/prefetch/maven, with the PhotonVision source at
 # /deps/photonvision and Eidos at /deps/eidos (EIDOS_PATH). The root image is the in-repo Dockerfile (make is in it).
 [build]
 builder = "make"
 source = "recipe"
+outputs = ["photonvision-linuxarm64.jar"]
 
 
 [[install]]

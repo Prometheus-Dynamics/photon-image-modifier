@@ -15,5 +15,3 @@ $(OUT)/jre:
 	cd $@ && rm -f lib/libawt_xawt.so lib/libjawt.so lib/libsplashscreen.so lib/libjsound.so bin/keytool
 	cd $@ && find . -type f \( -name '*.so' -o -path './bin/*' -o -name jspawnhelper -o -name jexec \) \
 		-exec aarch64-linux-gnu-strip --strip-unneeded {} +
-	test -f $@/bin/java
-	test -f $@/lib/modules

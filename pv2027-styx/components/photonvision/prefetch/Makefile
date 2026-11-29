@@ -26,10 +26,9 @@ $(OUT)/maven:
 			d=$@/$$(echo $$group | tr . /)/$$artifact/$$version; mkdir -p $$d; cp $$f $$d/$$name; \
 		done
 	find $@ -exec touch -h -d @0 {} +
-	test -d $@ && find $@ -name '*.pom' | grep -q .
+	find $@ -name '*.pom' | grep -q .
 
 $(OUT)/pnpm-store:
 	cd $(PV) && pnpm fetch --frozen-lockfile --store-dir $@
 	find $@ \( -name '.modules.yaml' -o -name '*.lock' -o -name 'pnpm-lock.yaml' \) -delete
 	find $@ -exec touch -h -d @0 {} +
-	test -d $@

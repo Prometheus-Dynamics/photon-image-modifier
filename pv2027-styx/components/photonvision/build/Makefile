@@ -18,5 +18,4 @@ $(OUT)/photonvision-linuxarm64.jar:
 	cd $(PV) && GRADLE_USER_HOME=$(CURDIR)/gradle-home ./gradlew --offline --no-daemon -PArchOverride=linuxarm64 -PstyxBackend=true \
 		-PmavenOfflineRepo=$(PREFETCH)/maven installArm64Toolchain :photon-targeting:jar :photon-server:shadowJar
 	cp $(PV)/photon-server/build/libs/photonvision-*-linuxarm64.jar $@
-	test -f $@
 	unzip -l $@ | grep -q 'web/docs/index.html' || { echo 'photonvision jar has no web/docs/index.html' >&2; exit 1; }
