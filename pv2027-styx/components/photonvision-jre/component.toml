@@ -8,8 +8,7 @@
 #   host JDK, x64:  OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz         sha256 dbb698396d478e7fa2b1e50f4103324b2a99b90569ee27c33f2261f9215cf41e
 # Both were downloaded and their sha256 checked against these values.
 #
-# Deviation from the dev line: the dev line also strips the target natives with the cross strip. Gaia's build image
-# has no aarch64 strip, so they are left unstripped (a larger image, the same runtime).
+# The natives are stripped with aarch64-linux-gnu-strip (binutils-aarch64-linux-gnu in the build image), as the dev line does.
 version = 1
 name = "photonvision-jre"
 description = "Minimal Java 25 runtime for PhotonVision, jlink'd from Temurin 25.0.4.1+1's prebuilt aarch64 jmods, at /usr/lib/jvm with /usr/bin/java"

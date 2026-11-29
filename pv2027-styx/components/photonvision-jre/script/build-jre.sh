@@ -22,4 +22,7 @@ tar -xzf "$JMODS_ARCHIVE" -C "$WORK/jmods" --strip-components=1
     --output "$OUT/image"
 cd "$OUT/image"
 rm -f lib/libawt_xawt.so lib/libjawt.so lib/libsplashscreen.so lib/libjsound.so bin/keytool
+# The target natives are stripped with the target toolchain (binutils-aarch64-linux-gnu in the build image); the
+# host strip cannot read aarch64 objects. Every shared object and every file in bin/ is stripped.
+find . -type f \( -name '*.so' -o -path './bin/*' -o -name jspawnhelper -o -name jexec \) -exec aarch64-linux-gnu-strip --strip-unneeded {} +
 rm -rf "$WORK"
