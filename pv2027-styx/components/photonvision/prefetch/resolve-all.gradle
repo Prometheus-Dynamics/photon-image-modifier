@@ -1,0 +1,21 @@
+// Passed to the prefetch's Gradle run with -I. The prefetch must hold every artifact the offline jar build reads,
+// including the native ones (org.wpilib.cscore:cscore-cpp and the other wpilib natives that the JNI link tasks
+// resolve), which the jar's own tasks do not always reach. So once every project is configured, this resolves every
+// resolvable configuration of every project; Gradle stores what it fetched in the Gradle home the prefetch keeps.
+// Resolving earlier, during evaluation, is refused by Gradle ("Cannot mutate the hierarchy of configuration ... after
+// the configuration was resolved"), so this waits for projectsEvaluated.
+// A configuration that cannot resolve for this build (another platform's) is skipped; the offline jar build is what
+// proves the set complete.
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { p ->
+        p.configurations.each { c ->
+            if (c.canBeResolved) {
+                try {
+                    c.resolve()
+                } catch (Exception ignored) {
+                    // Not needed for this platform; the offline jar build fails if one it needs is missing.
+                }
+            }
+        }
+    }
+}

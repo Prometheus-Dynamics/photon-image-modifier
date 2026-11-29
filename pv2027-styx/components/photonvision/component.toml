@@ -18,9 +18,24 @@ ref = "7543730c9fa9c9621aaab5b37b9fbbe3f654269f"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
-# Eidos 1e1d0a3c (on GitHub Eidos next), the rev the port's Cargo.lock pins. Used directly, not only through PV's
-# Cargo.lock: photon-styx/tools/build.sh patches these crates from EIDOS_PATH (this source) with cargo --config.
+# Eidos 1e1d0a3c (on GitHub Eidos next, private: the sandbox has no credentials), the rev the port's Cargo.lock pins.
+# objects = true: the prefetch's cargo fetch and the jar build read it through insteadOf, from $(DEPS)/eidos.git.
 ref = "1e1d0a3c84db7b859bce9f18b7410915a45d5d21"
+objects = true
+
+# Styx and Lemnos, the two other GitHub git dependencies of photon-styx (public repos), at the revs the port's Cargo.lock
+# records. Gaia fetches them; the prefetch's cargo fetch and the jar build patch them in from /deps/styx and /deps/lemnos,
+# so Cargo does no git access in the sandbox (Eidos is private, so no sandbox may fetch it). The prefetch Makefile checks
+# that the port's Cargo.lock names these three revs.
+[sources.styx]
+git = "https://github.com/Prometheus-Dynamics/Styx.git"
+ref = "48186131a9e856dca6f79add5be665ddb6a48134"
+objects = true
+
+[sources.lemnos]
+git = "https://github.com/Prometheus-Dynamics/Lemnos.git"
+ref = "1a89c1015b7b7e6e43ee0f91b42191bf7ef9bb73"
+objects = true
 
 [sources.root]
 # Built from docker/build-styx/Dockerfile in this repo (Gaia's dockerfile image source). The only FROM is the public
@@ -40,7 +55,7 @@ path = "prefetch"
 builder = "make"
 source = "prefetch-make"
 network = true
-outputs = ["maven", "pnpm-store"]
+outputs = ["maven", "wrapper", "toolchain", "vendor", "cargo-config.toml", "pnpm-store"]
 
 # The jar: the Makefile in build/ runs Gradle offline against /deps/prefetch/maven, with the PhotonVision source at
 # /deps/photonvision and Eidos at /deps/eidos (EIDOS_PATH). The root image is the in-repo Dockerfile (make is in it).
