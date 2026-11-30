@@ -18,6 +18,7 @@ export CARGO_HOME := $(CARGO_COPY)
 export CARGO_NET_OFFLINE := true
 export npm_config_store_dir := $(PREFETCH)/pnpm-store
 export npm_config_offline := true
+export npm_config_frozen_lockfile := true
 
 all: $(OUT)/photonvision-linuxarm64.jar
 
