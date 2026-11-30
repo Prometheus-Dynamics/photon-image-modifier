@@ -292,17 +292,17 @@ commit = "7543730c9fa9c9621aaab5b37b9fbbe3f654269f"
 [source."photonvision.prefetch"]
 kind = "fixed"
 inputs = "sha256:4085fdd71703ded633320a99c958aafbda3a5d6d7c67d95e2affc04269a6cf96"
-digest = "sha256:5cc5021444f346356f2cb75f70c3f1cb5a6a6dabc956fbbda684678a6f239e14"
+digest = "sha256:e92b265e94b9b6590f1515b5545180b589bce13262e360a93cfe1f14e6652ea2"
 
 [source."photonvision.prefetch-make"]
 kind = "tree"
 path = "components/photonvision/prefetch"
-digest = "sha256:d602f01c6c737ac902c009f3e55f5d8514e54c7fe16be50534cc327f9c28da80"
+digest = "sha256:35ce8f5a45f1a08e981ac71f3e88c493915057aef43263a9e903293472faa46c"
 
 [source."photonvision.recipe"]
 kind = "tree"
 path = "components/photonvision/build"
-digest = "sha256:06783f38a7265258570daa6d79c222dda7aaaf1d00a0e646cb17cd8bdc3eb0a2"
+digest = "sha256:21675f027ccb5fc3d12bf10912e651a039547a13bd4b59c129f3cedadd63a056"
 
 [source."photonvision.root"]
 kind = "dockerfile"
