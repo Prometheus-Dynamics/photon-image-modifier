@@ -14,6 +14,9 @@ PV := $(DEPS)/photonvision
 PREFETCH := $(DEPS)/prefetch
 GRADLE_HOME := $(CURDIR)/gradle-home
 CARGO_COPY := $(CURDIR)/cargo-home
+# pnpm: the pinned pnpm 11.0.9 (the 'pnpm' download source, mounted at /deps/pnpm). A shim named pnpm runs it, first on PATH,
+# because the Node plugin's pnpmInstall runs "pnpm". The image's own pnpm (11.28.5) is not used (see the commit).
+export PATH := $(CURDIR)/pnpm-bin:$(PATH)
 export CARGO_HOME := $(CARGO_COPY)
 export CARGO_NET_OFFLINE := true
 # pnpm's store index is a SQLite database it writes, so the store is copied into the (writable) build dir.
@@ -27,7 +30,7 @@ $(CURDIR)/offline-repo.gradle:
 		'settingsEvaluated { s -> s.pluginManagement { repositories { maven { url = offlineRepo } } } }' \
 		'allprojects { p -> p.repositories { maven { url = offlineRepo } } }' \
 		'allprojects { p -> p.afterEvaluate { def n = p.extensions.findByName("node"); if (n != null) { n.download = false } } }' \
-		'allprojects { p -> p.afterEvaluate { def ps = p.tasks.findByName("pnpmSetup"); if (ps != null) { ps.enabled = false }; def pi = p.tasks.findByName("pnpmInstall"); def bc = p.tasks.findByName("buildClient"); for (def t : [pi, bc]) { if (t != null) { t.pnpmCommand = []; t.timeout = java.time.Duration.ofMinutes(15) } }; if (pi != null) { pi.args = ["install", "--frozen-lockfile", "--offline", "--ignore-scripts", "--store-dir", System.getenv("PNPM_STORE_DIR")] } } }' > $@
+		'allprojects { p -> p.afterEvaluate { def ps = p.tasks.findByName("pnpmSetup"); if (ps != null) { ps.enabled = false }; def pi = p.tasks.findByName("pnpmInstall"); def bc = p.tasks.findByName("buildClient"); for (def t : [pi, bc]) { if (t != null) { t.pnpmCommand = []; t.timeout = java.time.Duration.ofMinutes(15) } }; if (pi != null) { pi.args = ["install", "--frozen-lockfile", "--offline", "--store-dir", System.getenv("PNPM_STORE_DIR")] } } }' > $@
 # Node and pnpm come from the build image, pinned by its digest: pnpm 11.28.5, node v24.21.0 (the port pins pnpm 11.0.9,
 # which the sandbox cannot download). download=false makes the Node plugin use those; pnpm reads the port's
 # pnpm-lock.yaml and the prefetch's store, offline (passed on the command line: --offline --store-dir).
@@ -36,6 +39,7 @@ $(GRADLE_HOME)/.ready: $(CURDIR)/offline-repo.gradle
 	# The prefetch's maven/ is read-only, and Gradle marks some artifacts executable in place (protoc: "Cannot set … as executable"),
 	# so the repository is copied into the build dir and read from there.
 	rm -rf $(CURDIR)/maven-repo && mkdir -p $(CURDIR)/maven-repo && cp -a $(PREFETCH)/maven/. $(CURDIR)/maven-repo/ && chmod -R u+w $(CURDIR)/maven-repo
+	mkdir -p $(CURDIR)/pnpm-bin && printf '#!/bin/sh\nexec node $(DEPS)/pnpm/dist/pnpm.mjs "$$@"\n' > $(CURDIR)/pnpm-bin/pnpm && chmod +x $(CURDIR)/pnpm-bin/pnpm
 	mkdir -p $(GRADLE_HOME)/permwrapper/dists $(GRADLE_HOME)/toolchains $(CARGO_COPY)
 	cp -a $(PREFETCH)/wrapper/. $(GRADLE_HOME)/permwrapper/dists/
 	cp -a $(PREFETCH)/toolchain/. $(GRADLE_HOME)/toolchains/

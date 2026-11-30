@@ -51,6 +51,12 @@ path = "build"
 [sources.prefetch-make]
 path = "prefetch"
 
+# pnpm 11.0.9: the version the port pins (photon-client's package.json / its lockfile was written by it). Used by the
+# prefetch (to fill and check the store) and the build (the offline install). Gaia pins the download by digest in the lock.
+# The image's pnpm (11.28.5) fails the offline install with ERR_PNPM_NO_OFFLINE_META, so it is not used.
+[sources.pnpm]
+download = "https://registry.npmjs.org/pnpm/-/pnpm-11.0.9.tgz"
+
 [prefetch]
 builder = "make"
 source = "prefetch-make"

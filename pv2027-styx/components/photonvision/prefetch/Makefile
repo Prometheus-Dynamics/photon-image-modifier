@@ -22,6 +22,8 @@
 OUT ?= /work/out
 DEPS ?= /deps
 PV := $(DEPS)/photonvision
+# pnpm 11.0.9 (the pinned download source "pnpm"): the version that wrote the port's lockfile.
+PNPM := node $(DEPS)/pnpm/dist/pnpm.mjs
 GRADLE_HOME := $(CURDIR)/gradle-home
 GRADLE_DIST_SHA256 := 2ab2958f2a1e51120c326cad6f385153bb11ee93b3c216c5fccebfdfbb7ec6cb
 # The git revs the port's Cargo.lock records (checked by the cargo rule); they match the component's [sources].
@@ -106,11 +108,11 @@ $(OUT)/vendor:
 $(OUT)/pnpm-store:
 	clean=$$(mktemp -d $(CURDIR)/pnpm-clean.XXXX) && raw=$$(mktemp -d $(CURDIR)/pnpm-raw.XXXX) && \
 	cp $(PV)/photon-client/package.json $(PV)/photon-client/pnpm-lock.yaml $(PV)/photon-client/pnpm-workspace.yaml $$clean/ && \
-	cd $$clean && pnpm install --frozen-lockfile --store-dir $$raw --ignore-scripts && cd $(CURDIR) && \
+	cd $$clean && $(PNPM) install --frozen-lockfile --store-dir $$raw --ignore-scripts && cd $(CURDIR) && \
 	mkdir -p $@/v11 && cp -a $$raw/v11/files $@/v11/files && \
 	python3 -I $(SRC)/canon-index.py $$raw/v11/index.db $@/v11/index.db
 	test "$$(find $@/v11/files -type f | wc -l)" -gt 1000 || { echo 'photonvision prefetch: the pnpm store is empty or too small' >&2; exit 1; }
-	probe=$$(mktemp -d $(CURDIR)/pnpm-probe.XXXX) && check=$$(mktemp -d $(CURDIR)/pnpm-check.XXXX) && cp -a $@ $$probe/store && \
+	probe=$$(mktemp -d $(CURDIR)/pnpm-probe.XXXX) && check=$$(mktemp -d $(CURDIR)/pnpm-check.XXXX) && fresh=$$(mktemp -d $(CURDIR)/pnpm-home.XXXX) && cp -a $@ $$probe/store && \
 	cp $(PV)/photon-client/package.json $(PV)/photon-client/pnpm-lock.yaml $(PV)/photon-client/pnpm-workspace.yaml $$check/ && \
-	cd $$check && pnpm install --frozen-lockfile --offline --store-dir $$probe/store --ignore-scripts || { echo 'photonvision prefetch: the store is missing a package the lockfile needs (offline install failed)' >&2; exit 1; }
+	cd $$check && env HOME=$$fresh XDG_CACHE_HOME=$$fresh/.cache $(PNPM) install --frozen-lockfile --offline --store-dir $$probe/store || { echo 'photonvision prefetch: the store is missing a package the lockfile needs (offline install failed)' >&2; exit 1; }
 	find $@ -exec touch -h -d @0 {} +
