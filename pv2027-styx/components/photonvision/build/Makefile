@@ -27,7 +27,7 @@ $(CURDIR)/offline-repo.gradle:
 		'settingsEvaluated { s -> s.pluginManagement { repositories { maven { url = offlineRepo } } } }' \
 		'allprojects { p -> p.repositories { maven { url = offlineRepo } } }' \
 		'allprojects { p -> p.afterEvaluate { def n = p.extensions.findByName("node"); if (n != null) { n.download = false } } }' \
-		'allprojects { p -> p.afterEvaluate { def ps = p.tasks.findByName("pnpmSetup"); if (ps != null) { ps.enabled = false }; def pi = p.tasks.findByName("pnpmInstall"); def bc = p.tasks.findByName("buildClient"); for (def t : [pi, bc]) { if (t != null) { t.pnpmCommand = []; t.timeout = java.time.Duration.ofMinutes(15) } }; if (pi != null) { pi.args = ["install", "--frozen-lockfile", "--offline", "--store-dir", System.getenv("PNPM_STORE_DIR")] } } }' > $@
+		'allprojects { p -> p.afterEvaluate { def ps = p.tasks.findByName("pnpmSetup"); if (ps != null) { ps.enabled = false }; def pi = p.tasks.findByName("pnpmInstall"); def bc = p.tasks.findByName("buildClient"); for (def t : [pi, bc]) { if (t != null) { t.pnpmCommand = []; t.timeout = java.time.Duration.ofMinutes(15) } }; if (pi != null) { pi.args = ["install", "--frozen-lockfile", "--offline", "--ignore-scripts", "--store-dir", System.getenv("PNPM_STORE_DIR")] } } }' > $@
 # Node and pnpm come from the build image, pinned by its digest: pnpm 11.28.5, node v24.21.0 (the port pins pnpm 11.0.9,
 # which the sandbox cannot download). download=false makes the Node plugin use those; pnpm reads the port's
 # pnpm-lock.yaml and the prefetch's store, offline (passed on the command line: --offline --store-dir).
