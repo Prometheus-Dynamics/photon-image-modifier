@@ -16,9 +16,6 @@ GRADLE_HOME := $(CURDIR)/gradle-home
 CARGO_COPY := $(CURDIR)/cargo-home
 export CARGO_HOME := $(CARGO_COPY)
 export CARGO_NET_OFFLINE := true
-export npm_config_store_dir := $(PREFETCH)/pnpm-store
-export npm_config_offline := true
-export npm_config_frozen_lockfile := true
 # pnpm's store index is a SQLite database it writes, so the store is copied into the (writable) build dir.
 export PNPM_STORE_DIR := $(CURDIR)/pnpm-store
 
@@ -30,10 +27,10 @@ $(CURDIR)/offline-repo.gradle:
 		'settingsEvaluated { s -> s.pluginManagement { repositories { maven { url = offlineRepo } } } }' \
 		'allprojects { p -> p.repositories { maven { url = offlineRepo } } }' \
 		'allprojects { p -> p.afterEvaluate { def n = p.extensions.findByName("node"); if (n != null) { n.download = false } } }' \
-		'allprojects { p -> p.afterEvaluate { def ps = p.tasks.findByName("pnpmSetup"); if (ps != null) { ps.enabled = false }; def pi = p.tasks.findByName("pnpmInstall"); if (pi != null) { pi.pnpmCommand = ["pnpm"]; pi.args = ["install", "--frozen-lockfile", "--offline", "--store-dir", System.getenv("PNPM_STORE_DIR")] } } }' > $@
+		'allprojects { p -> p.afterEvaluate { def ps = p.tasks.findByName("pnpmSetup"); if (ps != null) { ps.enabled = false }; def pi = p.tasks.findByName("pnpmInstall"); def bc = p.tasks.findByName("buildClient"); for (def t : [pi, bc]) { if (t != null) { t.pnpmCommand = []; t.timeout = java.time.Duration.ofMinutes(15) } }; if (pi != null) { pi.args = ["install", "--frozen-lockfile", "--offline", "--store-dir", System.getenv("PNPM_STORE_DIR")] } } }' > $@
 # Node and pnpm come from the build image, pinned by its digest: pnpm 11.28.5, node v24.21.0 (the port pins pnpm 11.0.9,
 # which the sandbox cannot download). download=false makes the Node plugin use those; pnpm reads the port's
-# pnpm-lock.yaml and the prefetch's store, offline (npm_config_offline, npm_config_store_dir below).
+# pnpm-lock.yaml and the prefetch's store, offline (passed on the command line: --offline --store-dir).
 
 $(GRADLE_HOME)/.ready: $(CURDIR)/offline-repo.gradle
 	# The prefetch's maven/ is read-only, and Gradle marks some artifacts executable in place (protoc: "Cannot set … as executable"),
@@ -57,7 +54,7 @@ export CI := true
 $(OUT)/photonvision-linuxarm64.jar: $(GRADLE_HOME)/.ready
 	mkdir -p $(OUT)
 	mkdir -p $(CURDIR)/pv
-	cd $(PV) && tar --exclude=./node_modules --exclude=./photon-server/client/node_modules -cf - . | tar -C $(CURDIR)/pv -xf -
+	cd $(PV) && tar --exclude=node_modules --exclude=.gradle -cf - . | tar -C $(CURDIR)/pv -xf -
 	cd $(CURDIR)/pv && GRADLE_USER_HOME=$(GRADLE_HOME) ./gradlew --offline --no-daemon --project-cache-dir $(CURDIR)/project-cache \
 		-I $(CURDIR)/offline-repo.gradle -PArchOverride=linuxarm64 -PstyxBackend=true \
 		:photon-targeting:jar :photon-server:shadowJar > $(CURDIR)/gradle-jar.log 2>&1; status=$$?; cat $(CURDIR)/gradle-jar.log; test $$status -eq 0
