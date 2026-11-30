@@ -61,7 +61,7 @@ download = "https://registry.npmjs.org/pnpm/-/pnpm-11.0.9.tgz"
 builder = "make"
 source = "prefetch-make"
 network = true
-outputs = ["maven", "wrapper", "toolchain", "vendor", "cargo-config.toml", "pnpm-store"]
+outputs = ["maven", "wrapper", "toolchain", "vendor", "cargo-config.toml", "pnpm-store", "docs-html"]
 
 # The jar: the Makefile in build/ runs Gradle offline against /deps/prefetch/maven, with the PhotonVision source at
 # /deps/photonvision and Eidos at /deps/eidos (EIDOS_PATH). The root image is the in-repo Dockerfile (make is in it).

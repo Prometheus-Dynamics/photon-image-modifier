@@ -31,7 +31,16 @@ EIDOS_REV := 1e1d0a3c84db7b859bce9f18b7410915a45d5d21
 STYX_REV := 48186131a9e856dca6f79add5be665ddb6a48134
 LEMNOS_REV := 1a89c1015b7b7e6e43ee0f91b42191bf7ef9bb73
 
-all: $(OUT)/maven $(OUT)/wrapper $(OUT)/toolchain $(OUT)/vendor $(OUT)/pnpm-store
+all: $(OUT)/maven $(OUT)/wrapper $(OUT)/toolchain $(OUT)/vendor $(OUT)/pnpm-store $(OUT)/docs-html
+
+# The jar bundles the offline docs (the port's build.gradle bundles docs/build/html when it exists): built here, with network,
+# from the port's pinned docs/requirements.txt (exact versions) into a venv, then exported. The build copies it into place.
+$(OUT)/docs-html:
+	venv=$$(mktemp -d $(CURDIR)/sphinx-venv.XXXX) && python3 -m venv $$venv && $$venv/bin/pip install --quiet --disable-pip-version-check -r $(PV)/docs/requirements.txt && \
+	src=$$(mktemp -d $(CURDIR)/docs-src.XXXX) && cp -a $(PV)/docs/. $$src/ && cd $$src && make html SPHINXBUILD=$$venv/bin/sphinx-build SPHINXOPTS="--keep-going -q" && \
+	mkdir -p $@ && cp -a $$src/build/html/. $@/
+	test -f $@/index.html || { echo 'prefetch: the docs build produced no index.html' >&2; exit 1; }
+	find $@ -exec touch -h -d @0 {} +
 
 # One Gradle run with network, into a scratch Gradle home. The init script resolves every configuration (including
 # the native wpilib artifacts that the JNI link tasks read, which the jar's own tasks do not always reach).

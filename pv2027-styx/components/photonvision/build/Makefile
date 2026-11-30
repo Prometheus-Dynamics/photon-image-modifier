@@ -59,6 +59,8 @@ $(OUT)/photonvision-linuxarm64.jar: $(GRADLE_HOME)/.ready
 	mkdir -p $(OUT)
 	mkdir -p $(CURDIR)/pv
 	cd $(PV) && tar --exclude=node_modules --exclude=.gradle -cf - . | tar -C $(CURDIR)/pv -xf -
+	# The docs built in the prefetch (Sphinx, pinned): the port's build.gradle bundles docs/build/html when it exists.
+	mkdir -p $(CURDIR)/pv/docs/build && cp -a $(PREFETCH)/docs-html $(CURDIR)/pv/docs/build/html
 	cd $(CURDIR)/pv && GRADLE_USER_HOME=$(GRADLE_HOME) ./gradlew --offline --no-daemon --project-cache-dir $(CURDIR)/project-cache \
 		-I $(CURDIR)/offline-repo.gradle -PArchOverride=linuxarm64 -PstyxBackend=true \
 		:photon-targeting:jar :photon-server:shadowJar > $(CURDIR)/gradle-jar.log 2>&1; status=$$?; cat $(CURDIR)/gradle-jar.log; test $$status -eq 0

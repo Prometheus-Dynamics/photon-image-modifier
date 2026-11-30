@@ -296,18 +296,18 @@ digest = "sha256:4d84d7b0e31c9054f61658795698070007d03b7238481e2161a562557aa9083
 
 [source."photonvision.prefetch"]
 kind = "fixed"
-inputs = "sha256:337c130a1cb140663a1fb866f754432aa5cb2250deb7175dca90c2fe647f7e17"
-digest = "sha256:42ee71095b6cd8f4cca80d6dcd49d392d53de232d303b310fad4ae7fac54ffa2"
+inputs = "sha256:b352e68fe670b67cdc400941571d8cb78855866b1413a4d7c02bb1da3cb0f5a8"
+digest = "sha256:fc13080b8fd3ab26eb6c2369babc469e5e480b60f8d45abe4baa2965d49ad67e"
 
 [source."photonvision.prefetch-make"]
 kind = "tree"
 path = "components/photonvision/prefetch"
-digest = "sha256:67c666e1c06da941715e5fb5b328dc6f56b8b4ad6659c842163c4c2d8dc2fcc2"
+digest = "sha256:dfdefea7b21b5687f86145550c441f6c47889802a62ab43644deceb9a6d36e61"
 
 [source."photonvision.recipe"]
 kind = "tree"
 path = "components/photonvision/build"
-digest = "sha256:e7b3afc939d41f21cf6d9bbbd26fba4a87093414958991ac6b229226b09af0aa"
+digest = "sha256:54cf39de41c6e1ec4343b1767341eeb97bc7f77b7b5afed91aef99f457c6c915"
 
 [source."photonvision.root"]
 kind = "dockerfile"
