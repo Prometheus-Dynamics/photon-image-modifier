@@ -108,7 +108,7 @@ $(OUT)/vendor:
 $(OUT)/pnpm-store:
 	clean=$$(mktemp -d $(CURDIR)/pnpm-clean.XXXX) && raw=$$(mktemp -d $(CURDIR)/pnpm-raw.XXXX) && \
 	cp $(PV)/photon-client/package.json $(PV)/photon-client/pnpm-lock.yaml $(PV)/photon-client/pnpm-workspace.yaml $$clean/ && \
-	cd $$clean && $(PNPM) install --frozen-lockfile --store-dir $$raw --ignore-scripts && cd $(CURDIR) && \
+	cd $$clean && $(PNPM) install --frozen-lockfile --store-dir $$raw && cd $(CURDIR) && \
 	mkdir -p $@/v11 && cp -a $$raw/v11/files $@/v11/files && \
 	python3 -I $(SRC)/canon-index.py $$raw/v11/index.db $@/v11/index.db
 	test "$$(find $@/v11/files -type f | wc -l)" -gt 1000 || { echo 'photonvision prefetch: the pnpm store is empty or too small' >&2; exit 1; }
