@@ -23,11 +23,14 @@ all: $(OUT)/photonvision-linuxarm64.jar
 
 $(CURDIR)/offline-repo.gradle:
 	printf '%s\n' \
-		'def offlineRepo = uri("file://$(PREFETCH)/maven")' \
+		'def offlineRepo = uri("file://$(CURDIR)/maven-repo")' \
 		'settingsEvaluated { s -> s.pluginManagement { repositories { maven { url = offlineRepo } } } }' \
 		'allprojects { p -> p.repositories { maven { url = offlineRepo } } }' > $@
 
 $(GRADLE_HOME)/.ready: $(CURDIR)/offline-repo.gradle
+	# The prefetch's maven/ is read-only, and Gradle marks some artifacts executable in place (protoc: "Cannot set … as executable"),
+	# so the repository is copied into the build dir and read from there.
+	rm -rf $(CURDIR)/maven-repo && mkdir -p $(CURDIR)/maven-repo && cp -a $(PREFETCH)/maven/. $(CURDIR)/maven-repo/ && chmod -R u+w $(CURDIR)/maven-repo
 	mkdir -p $(GRADLE_HOME)/permwrapper/dists $(GRADLE_HOME)/toolchains $(CARGO_COPY)
 	cp -a $(PREFETCH)/wrapper/. $(GRADLE_HOME)/permwrapper/dists/
 	cp -a $(PREFETCH)/toolchain/. $(GRADLE_HOME)/toolchains/
