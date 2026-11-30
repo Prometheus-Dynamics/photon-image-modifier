@@ -19,6 +19,7 @@ export CARGO_NET_OFFLINE := true
 export npm_config_store_dir := $(PREFETCH)/pnpm-store
 export npm_config_offline := true
 export npm_config_frozen_lockfile := true
+export PNPM_STORE_DIR := $(PREFETCH)/pnpm-store
 
 all: $(OUT)/photonvision-linuxarm64.jar
 
@@ -27,7 +28,8 @@ $(CURDIR)/offline-repo.gradle:
 		'def offlineRepo = uri("file://$(CURDIR)/maven-repo")' \
 		'settingsEvaluated { s -> s.pluginManagement { repositories { maven { url = offlineRepo } } } }' \
 		'allprojects { p -> p.repositories { maven { url = offlineRepo } } }' \
-		'allprojects { p -> p.afterEvaluate { def n = p.extensions.findByName("node"); if (n != null) { n.download = false } } }' > $@
+		'allprojects { p -> p.afterEvaluate { def n = p.extensions.findByName("node"); if (n != null) { n.download = false } } }' \
+		'allprojects { p -> p.afterEvaluate { def ps = p.tasks.findByName("pnpmSetup"); if (ps != null) { ps.enabled = false }; def pi = p.tasks.findByName("pnpmInstall"); if (pi != null) { pi.pnpmCommand = ["pnpm"]; pi.args = ["install", "--frozen-lockfile", "--offline", "--store-dir", System.getenv("PNPM_STORE_DIR")] } } }' > $@
 # Node and pnpm come from the build image, pinned by its digest: pnpm 11.28.5, node v24.21.0 (the port pins pnpm 11.0.9,
 # which the sandbox cannot download). download=false makes the Node plugin use those; pnpm reads the port's
 # pnpm-lock.yaml and the prefetch's store, offline (npm_config_offline, npm_config_store_dir below).
