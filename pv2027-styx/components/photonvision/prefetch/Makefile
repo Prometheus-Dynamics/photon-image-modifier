@@ -108,7 +108,7 @@ $(OUT)/pnpm-store:
 	cp $(PV)/photon-client/package.json $(PV)/photon-client/pnpm-lock.yaml $(PV)/photon-client/pnpm-workspace.yaml $$clean/ && \
 	cd $$clean && pnpm install --frozen-lockfile --store-dir $$raw --ignore-scripts && cd $(CURDIR) && \
 	mkdir -p $@/v11 && cp -a $$raw/v11/files $@/v11/files && \
-	python3 -c 'import sqlite3,sys; src=sqlite3.connect(sys.argv[1]); dst=sqlite3.connect(sys.argv[2]); dst.executescript("\n".join(src.iterdump())); dst.commit()' $$raw/v11/index.db $@/v11/index.db
+	python3 -I $(SRC)/canon-index.py $$raw/v11/index.db $@/v11/index.db
 	test "$$(find $@/v11/files -type f | wc -l)" -gt 1000 || { echo 'photonvision prefetch: the pnpm store is empty or too small' >&2; exit 1; }
 	probe=$$(mktemp -d $(CURDIR)/pnpm-probe.XXXX) && check=$$(mktemp -d $(CURDIR)/pnpm-check.XXXX) && cp -a $@ $$probe/store && \
 	cp $(PV)/photon-client/package.json $(PV)/photon-client/pnpm-lock.yaml $(PV)/photon-client/pnpm-workspace.yaml $$check/ && \
