@@ -25,7 +25,11 @@ $(CURDIR)/offline-repo.gradle:
 	printf '%s\n' \
 		'def offlineRepo = uri("file://$(CURDIR)/maven-repo")' \
 		'settingsEvaluated { s -> s.pluginManagement { repositories { maven { url = offlineRepo } } } }' \
-		'allprojects { p -> p.repositories { maven { url = offlineRepo } } }' > $@
+		'allprojects { p -> p.repositories { maven { url = offlineRepo } } }' \
+		'allprojects { p -> p.afterEvaluate { def n = p.extensions.findByName("node"); if (n != null) { n.download = false } } }' > $@
+# Node and pnpm come from the build image, pinned by its digest: pnpm 11.28.5, node v24.21.0 (the port pins pnpm 11.0.9,
+# which the sandbox cannot download). download=false makes the Node plugin use those; pnpm reads the port's
+# pnpm-lock.yaml and the prefetch's store, offline (npm_config_offline, npm_config_store_dir below).
 
 $(GRADLE_HOME)/.ready: $(CURDIR)/offline-repo.gradle
 	# The prefetch's maven/ is read-only, and Gradle marks some artifacts executable in place (protoc: "Cannot set … as executable"),
@@ -58,3 +62,4 @@ $(OUT)/photonvision-linuxarm64.jar: $(GRADLE_HOME)/.ready
 	cp $(CURDIR)/pv/photon-server/build/libs/photonvision-*-linuxarm64.jar $@
 	test -f $@
 	unzip -l $@ | grep -q 'web/docs/index.html' || { echo 'photonvision jar has no web/docs/index.html' >&2; exit 1; }
+	unzip -l $@ | grep -q 'web/index.html' || { echo 'photonvision jar has no client web/index.html (the built UI)' >&2; exit 1; }
