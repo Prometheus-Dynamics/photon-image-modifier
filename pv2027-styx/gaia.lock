@@ -297,12 +297,12 @@ digest = "sha256:4d84d7b0e31c9054f61658795698070007d03b7238481e2161a562557aa9083
 [source."photonvision.prefetch"]
 kind = "fixed"
 inputs = "sha256:b352e68fe670b67cdc400941571d8cb78855866b1413a4d7c02bb1da3cb0f5a8"
-digest = "sha256:fc13080b8fd3ab26eb6c2369babc469e5e480b60f8d45abe4baa2965d49ad67e"
+digest = "sha256:93a79f55460f690a068a858b0aff1a72625a579d9f0c0e06c5d2761ed9f49c55"
 
 [source."photonvision.prefetch-make"]
 kind = "tree"
 path = "components/photonvision/prefetch"
-digest = "sha256:dfdefea7b21b5687f86145550c441f6c47889802a62ab43644deceb9a6d36e61"
+digest = "sha256:d768b3dab7ff04a628b2817ec94b9d869766ca4c9eae7c4e07f1fa844ef6c488"
 
 [source."photonvision.recipe"]
 kind = "tree"

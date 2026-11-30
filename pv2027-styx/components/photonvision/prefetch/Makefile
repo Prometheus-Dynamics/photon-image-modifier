@@ -38,7 +38,9 @@ all: $(OUT)/maven $(OUT)/wrapper $(OUT)/toolchain $(OUT)/vendor $(OUT)/pnpm-stor
 $(OUT)/docs-html:
 	venv=$$(mktemp -d $(CURDIR)/sphinx-venv.XXXX) && python3 -m venv $$venv && $$venv/bin/pip install --quiet --disable-pip-version-check -r $(PV)/docs/requirements.txt && \
 	src=$$(mktemp -d $(CURDIR)/docs-src.XXXX) && cp -a $(PV)/docs/. $$src/ && cd $$src && make html SPHINXBUILD=$$venv/bin/sphinx-build SPHINXOPTS="--keep-going -q" && \
-	mkdir -p $@ && cp -a $$src/build/html/. $@/
+	mkdir -p $@ && cp -a $$src/build/html/. $@/ && rm -rf $@/.doctrees $@/.buildinfo $@/_sources
+# .buildinfo carries Sphinx's config hash, which varies between runs of the same inputs (it differed in a
+# rebuild: b1855386 vs fc13080b, the only differing file); .doctrees and _sources are not served. Only the HTML ships.
 	test -f $@/index.html || { echo 'prefetch: the docs build produced no index.html' >&2; exit 1; }
 	find $@ -exec touch -h -d @0 {} +
 
