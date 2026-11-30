@@ -19,7 +19,8 @@ export CARGO_NET_OFFLINE := true
 export npm_config_store_dir := $(PREFETCH)/pnpm-store
 export npm_config_offline := true
 export npm_config_frozen_lockfile := true
-export PNPM_STORE_DIR := $(PREFETCH)/pnpm-store
+# pnpm's store index is a SQLite database it writes, so the store is copied into the (writable) build dir.
+export PNPM_STORE_DIR := $(CURDIR)/pnpm-store
 
 all: $(OUT)/photonvision-linuxarm64.jar
 
@@ -41,6 +42,7 @@ $(GRADLE_HOME)/.ready: $(CURDIR)/offline-repo.gradle
 	mkdir -p $(GRADLE_HOME)/permwrapper/dists $(GRADLE_HOME)/toolchains $(CARGO_COPY)
 	cp -a $(PREFETCH)/wrapper/. $(GRADLE_HOME)/permwrapper/dists/
 	cp -a $(PREFETCH)/toolchain/. $(GRADLE_HOME)/toolchains/
+	rm -rf $(CURDIR)/pnpm-store && cp -a $(PREFETCH)/pnpm-store $(CURDIR)/pnpm-store && chmod -R u+w $(CURDIR)/pnpm-store
 	chmod -R u+w $(GRADLE_HOME)
 	# Cargo reads only the vendored sources: the prefetch's config, with its vendor directory at the prefetch mount.
 	sed 's|"vendor"|"$(PREFETCH)/vendor"|' $(PREFETCH)/cargo-config.toml > $(CARGO_COPY)/config.toml
