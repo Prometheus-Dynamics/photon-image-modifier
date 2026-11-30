@@ -36,12 +36,22 @@ $(GRADLE_HOME)/.ready: $(CURDIR)/offline-repo.gradle
 	sed 's|"vendor"|"$(PREFETCH)/vendor"|' $(PREFETCH)/cargo-config.toml > $(CARGO_COPY)/config.toml
 	touch $@
 
+# Cause (probe 7): NativeUtils disables a native binary's tasks when the arm64 toolchain is not found at configuration
+# time. The toolchain is installed by the prefetch and copied to $(GRADLE_HOME)/toolchains, where the plugin finds it,
+# so this run does not install anything: installArm64Toolchain in the same invocation made configuration see no
+# toolchain, the JNI chain was disabled, and shadowJar with it.
+# pnpm (in the client build) must not prompt for node_modules removal: CI=true; node_modules is not copied.
+export CI := true
 $(OUT)/photonvision-linuxarm64.jar: $(GRADLE_HOME)/.ready
 	mkdir -p $(OUT)
-	cp -a $(PV) $(CURDIR)/pv
+	mkdir -p $(CURDIR)/pv
+	cd $(PV) && tar --exclude=./node_modules --exclude=./photon-server/client/node_modules -cf - . | tar -C $(CURDIR)/pv -xf -
 	cd $(CURDIR)/pv && GRADLE_USER_HOME=$(GRADLE_HOME) ./gradlew --offline --no-daemon --project-cache-dir $(CURDIR)/project-cache \
 		-I $(CURDIR)/offline-repo.gradle -PArchOverride=linuxarm64 -PstyxBackend=true \
-		installArm64Toolchain :photon-targeting:jar :photon-server:shadowJar
+		:photon-targeting:jar :photon-server:shadowJar > $(CURDIR)/gradle-jar.log 2>&1; status=$$?; cat $(CURDIR)/gradle-jar.log; test $$status -eq 0
+	# Guard: shadowJar must have executed. A task reported SKIPPED, UP-TO-DATE or FROM-CACHE is not a jar built here.
+	grep -q '^> Task :photon-server:shadowJar$$' $(CURDIR)/gradle-jar.log || { echo 'photonvision: :photon-server:shadowJar was not executed (the jar chain was disabled or skipped)' >&2; exit 1; }
+	grep -q '^> Task :photon-targeting:jar$$' $(CURDIR)/gradle-jar.log || { echo 'photonvision: :photon-targeting:jar was not executed' >&2; exit 1; }
 	cp $(CURDIR)/pv/photon-server/build/libs/photonvision-*-linuxarm64.jar $@
 	test -f $@
 	unzip -l $@ | grep -q 'web/docs/index.html' || { echo 'photonvision jar has no web/docs/index.html' >&2; exit 1; }
