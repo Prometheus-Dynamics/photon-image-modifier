@@ -9,7 +9,8 @@
 #   toolchain/  the WPILib arm64 toolchain that installArm64Toolchain installs (toolchains/)
 #   vendor/     `cargo vendor --locked` for photon-styx: every crate Cargo.lock names (registry and git), and
 #   cargo-config.toml  the source-replacement config vendor printed for it
-#   pnpm-store/ the pnpm store from `pnpm fetch`, without .modules.yaml and lock files
+#   pnpm-store/ the pnpm content store (v11/files) and its index (v11/index.db, written canonically), filled from
+#               photon-client's lockfile by the image's pnpm 11.28.5 and checked by an offline frozen install
 # Every file's mtime is 0, so the same inputs give the same bytes.
 #
 # Read-only source: Gaia mounts /deps/photonvision read-only, so every tool that writes into the project is run in a
@@ -17,6 +18,7 @@
 # cache (/deps/photonvision/.gradle/...)", "Could not create problems-report directory '/deps/photonvision/build/reports/...'").
 # pnpm writes a temporary lockfile into the project ("[EROFS] EROFS: read-only file system, open
 # '/deps/photonvision/.pnpm-lock.yaml.*.tmp'"), so it fetches from a copy too.
+# Source copies exclude node_modules and .gradle: per-machine state, not inputs.
 OUT ?= /work/out
 DEPS ?= /deps
 PV := $(DEPS)/photonvision
@@ -37,7 +39,7 @@ $(GRADLE_HOME)/.ran:
 	# against the pinned sha256 (the one services.gradle.org publishes). The wrapper's own copy is not checked.
 	curl -sSfL -o $(CURDIR)/gradle-9.4.1-bin.zip https://services.gradle.org/distributions/gradle-9.4.1-bin.zip
 	test "$$(sha256sum $(CURDIR)/gradle-9.4.1-bin.zip | cut -d' ' -f1)" = "$(GRADLE_DIST_SHA256)"
-	cp -a $(PV) $(CURDIR)/pv
+	mkdir -p $(CURDIR)/pv && tar --exclude=node_modules --exclude=.gradle -C $(PV) -cf - . | tar -C $(CURDIR)/pv -xf -
 	# 1. Install the WPILib toolchain (a real run: it is needed on disk).
 	cd $(CURDIR)/pv && GRADLE_USER_HOME=$(GRADLE_HOME) ./gradlew --no-daemon --project-cache-dir $(CURDIR)/project-cache \
 		-I $(SRC)/resolve-all.gradle -PArchOverride=linuxarm64 -PstyxBackend=true installArm64Toolchain
@@ -83,7 +85,7 @@ $(OUT)/vendor:
 	grep -q 'Lemnos.git?rev=$(LEMNOS_REV)#' $(PV)/photon-styx/Cargo.lock
 	# Vendor runs in a writable copy, so a lock that would have to change fails here (the diff below shows it); the
 	# port's Cargo.lock is not written.
-	cp -a $(PV) $(CURDIR)/pvc
+	mkdir -p $(CURDIR)/pvc && tar --exclude=node_modules --exclude=.gradle -C $(PV) -cf - . | tar -C $(CURDIR)/pvc -xf -
 	cd $(CURDIR)/pvc && CARGO_HOME=$(CURDIR)/cargo-scratch CARGO_NET_GIT_FETCH_WITH_CLI=true CARGO_NET_RETRY=0 \
 		GIT_CONFIG_COUNT=3 \
 		GIT_CONFIG_KEY_0=url.file://$(DEPS)/eidos.git.insteadOf GIT_CONFIG_VALUE_0=https://github.com/Prometheus-Dynamics/Eidos.git \
@@ -97,7 +99,18 @@ $(OUT)/vendor:
 	find $(OUT)/vendor -exec touch -h -d @0 {} +
 	touch -h -d @0 $(OUT)/cargo-config.toml
 
+# The pnpm store is filled from photon-client's own lockfile (pnpm-lock.yaml, pnpm-workspace.yaml) in a clean dir, with
+# the image's pnpm (11.28.5), not from the port root (which has no lockfile). Only the content (v11/files) and the index
+# are kept; the index is rewritten canonically (dump and reload), since the raw SQLite file carries a change counter.
+# Two guards: the store is non-empty, and an offline frozen install from a copy of it succeeds in a scratch copy.
 $(OUT)/pnpm-store:
-	cp -a $(PV) $(CURDIR)/pvp && cd $(CURDIR)/pvp && pnpm fetch --frozen-lockfile --store-dir $@
-	find $@ \( -name '.modules.yaml' -o -name '*.lock' -o -name 'pnpm-lock.yaml' \) -delete
+	clean=$$(mktemp -d $(CURDIR)/pnpm-clean.XXXX) && raw=$$(mktemp -d $(CURDIR)/pnpm-raw.XXXX) && \
+	cp $(PV)/photon-client/package.json $(PV)/photon-client/pnpm-lock.yaml $(PV)/photon-client/pnpm-workspace.yaml $$clean/ && \
+	cd $$clean && pnpm install --frozen-lockfile --store-dir $$raw --ignore-scripts && cd $(CURDIR) && \
+	mkdir -p $@/v11 && cp -a $$raw/v11/files $@/v11/files && \
+	python3 -c 'import sqlite3,sys; src=sqlite3.connect(sys.argv[1]); dst=sqlite3.connect(sys.argv[2]); dst.executescript("\n".join(src.iterdump())); dst.commit()' $$raw/v11/index.db $@/v11/index.db
+	test "$$(find $@/v11/files -type f | wc -l)" -gt 1000 || { echo 'photonvision prefetch: the pnpm store is empty or too small' >&2; exit 1; }
+	probe=$$(mktemp -d $(CURDIR)/pnpm-probe.XXXX) && check=$$(mktemp -d $(CURDIR)/pnpm-check.XXXX) && cp -a $@ $$probe/store && \
+	cp $(PV)/photon-client/package.json $(PV)/photon-client/pnpm-lock.yaml $(PV)/photon-client/pnpm-workspace.yaml $$check/ && \
+	cd $$check && pnpm install --frozen-lockfile --offline --store-dir $$probe/store --ignore-scripts || { echo 'photonvision prefetch: the store is missing a package the lockfile needs (offline install failed)' >&2; exit 1; }
 	find $@ -exec touch -h -d @0 {} +
