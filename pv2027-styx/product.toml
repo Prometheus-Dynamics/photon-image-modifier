@@ -20,3 +20,15 @@ components = ["photonvision", "photonvision-jre"]
 [images.settings]
 id = "photonvision-pv2027-styx"
 product = "photonvision-pv2027-styx"
+
+# The jar's linux/arm64 JNI natives (WPILib, apriltag, absl, OpenCV, …), extracted at run time, need these. Gaia's
+# runtime-lib strip sees no ELF in the root that does (it does not read inside jars: Gaia TODO E16), so pv1494 lost
+# both and PhotonVision died on Raze #1 (libwpiutiljni.so: libatomic.so.1 not found). Kept here, for PhotonVision
+# only, from the DT_NEEDED check over the jar's natives.
+[[images.keep_runtime_libs]]
+lib = "libatomic"
+reason = "PhotonVision's jar natives need libatomic.so.1 (21 of them, libwpiutiljni and libapriltag among them)"
+
+[[images.keep_runtime_libs]]
+lib = "libstdc++"
+reason = "PhotonVision's jar natives need libstdc++.so.6 (85 of them: WPILib, absl, OpenCV, tflite)"

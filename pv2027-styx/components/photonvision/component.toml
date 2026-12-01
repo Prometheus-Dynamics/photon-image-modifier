@@ -11,10 +11,11 @@ description = "PhotonVision 2027, Styx + Eidos backend: the linuxarm64 jar with 
 
 [sources.photonvision]
 git = "https://github.com/Prometheus-Dynamics/photonvision.git"
-# The PhotonVision port's final head (pv2027-next-port-20261129, full hash): Cargo.lock regenerated from git, Eidos
-# 1e1d0a3c, Styx 48186131, Lemnos 1a89c101. Replaces the old d02b9083. The lock records only this hash; a clone on
-# this machine is supplied to gaia with --git-local, never written here.
-ref = "7543730c9fa9c9621aaab5b37b9fbbe3f654269f"
+# styx/pv-busybox-shell (pv1495): the port's head 7543730c plus one Java commit for an image without bash
+# (ShellExec runs /bin/sh -c; PiVersion reads /proc/device-tree/model; isRoot reads /proc/self/status; vcgencmd and
+# nmcli are skipped when absent). Cargo.lock unchanged: Eidos 1e1d0a3c, Styx 48186131, Lemnos 1a89c101. The lock
+# records only this hash; a clone on this machine is supplied to gaia with --git-local, never written here.
+ref = "f462a702cababca5c0d3a06bad046c719928dfaf"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"

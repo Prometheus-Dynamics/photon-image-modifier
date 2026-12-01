@@ -4,7 +4,7 @@ version = 1
 [source."extends.raze-base"]
 kind = "product"
 path = "../atlas/devices/products/raze-base/product.toml"
-digest = "sha256:52560633b70cdb1908c24022403c422cdb74e5e06bc384a36f1efae99d7d9b8c"
+digest = "sha256:d196e0571ffe3e3776291fa12e9e84d4e2d4ebab64f939e1388310a756bf86b9"
 
 [source."lemnos-ctl.root"]
 kind = "image"
@@ -286,8 +286,8 @@ commit = "1a89c1015b7b7e6e43ee0f91b42191bf7ef9bb73"
 [source."photonvision.photonvision"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/photonvision.git"
-ref = "7543730c9fa9c9621aaab5b37b9fbbe3f654269f"
-commit = "7543730c9fa9c9621aaab5b37b9fbbe3f654269f"
+ref = "f462a702cababca5c0d3a06bad046c719928dfaf"
+commit = "f462a702cababca5c0d3a06bad046c719928dfaf"
 
 [source."photonvision.pnpm"]
 kind = "download"
@@ -296,7 +296,7 @@ digest = "sha256:4d84d7b0e31c9054f61658795698070007d03b7238481e2161a562557aa9083
 
 [source."photonvision.prefetch"]
 kind = "fixed"
-inputs = "sha256:b352e68fe670b67cdc400941571d8cb78855866b1413a4d7c02bb1da3cb0f5a8"
+inputs = "sha256:5e4d5316166a1571fdad9f900f34e50c4a96b26477f3a3ccb74a9b87ba0f75c2"
 digest = "sha256:93a79f55460f690a068a858b0aff1a72625a579d9f0c0e06c5d2761ed9f49c55"
 
 [source."photonvision.prefetch-make"]
@@ -322,7 +322,7 @@ commit = "48186131a9e856dca6f79add5be665ddb6a48134"
 
 [source."raze-base.os.downloads"]
 kind = "downloads"
-inputs = "sha256:93cbf1943a29a5f93b65f9eae34a0425c661b5cc9d109966cb32c97a439750e4"
+inputs = "sha256:55b0cd33af84afbc9a4bcc92e827fc7a46c368d1bde21ee927012726028b70bb"
 files = [
   { path = "acl/acl-2.4.0.tar.xz", digest = "sha256:e661131456d2708a01c614a0f400e11d7d1bfaeb6f3e74b75bb980b72f0161a3", hashed = "hash-file", urls = ["https://download.savannah.nongnu.org/releases/acl/acl-2.4.0.tar.xz", "https://sources.buildroot.net/acl/acl-2.4.0.tar.xz", "https://sources.buildroot.net/acl-2.4.0.tar.xz"] },
   { path = "attr/attr-2.6.0.tar.xz", digest = "sha256:6c8a2148a7b85043b68492bce43316b0e2e214fc4e628c7ede078e76e216330b", hashed = "hash-file", urls = ["http://download.savannah.gnu.org/releases/attr/attr-2.6.0.tar.xz", "https://sources.buildroot.net/attr/attr-2.6.0.tar.xz", "https://sources.buildroot.net/attr-2.6.0.tar.xz"] },
