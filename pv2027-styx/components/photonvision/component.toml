@@ -11,17 +11,15 @@ description = "PhotonVision 2027, Styx + Eidos backend: the linuxarm64 jar with 
 
 [sources.photonvision]
 git = "https://github.com/Prometheus-Dynamics/photonvision.git"
-# styx/pv-busybox-shell (pv1495): the port's head 7543730c plus one Java commit for an image without bash
-# (ShellExec runs /bin/sh -c; PiVersion reads /proc/device-tree/model; isRoot reads /proc/self/status; vcgencmd and
-# nmcli are skipped when absent). Cargo.lock unchanged: Eidos 1e1d0a3c, Styx 48186131, Lemnos 1a89c101. The lock
-# records only this hash; a clone on this machine is supplied to gaia with --git-local, never written here.
-ref = "f462a702cababca5c0d3a06bad046c719928dfaf"
+# agy/pv1497: combines styx/pv-busybox-shell (ba20676d: busybox /bin/sh, first-boot camera auto-assignment,
+# real hostname/MAC without nmcli/vcgencmd) + styx/photon-styx-reconfigured (d72d1079: Reconfigured & run-time
+# modes) + unified Rust 1.100.1 pins (Eidos 2a419bfa, Styx ed278c84, Lemnos d90089c7).
+ref = "296c5696960674ecbe6753d0fb8f69232296d4ed"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
-# Eidos 1e1d0a3c (on GitHub Eidos next, private: the sandbox has no credentials), the rev the port's Cargo.lock pins.
-# objects = true: the prefetch's cargo fetch and the jar build read it through insteadOf, from $(DEPS)/eidos.git.
-ref = "1e1d0a3c84db7b859bce9f18b7410915a45d5d21"
+# Unified Eidos `agy/waveshare` at 2a419bfa (Pass #8 BEAT-NAPA + AArch64 NEON tile_extrema).
+ref = "2a419bfa3f575b3983d95461faf61967511e6ac9"
 objects = true
 
 # Styx and Lemnos, the two other GitHub git dependencies of photon-styx (public repos), at the revs the port's Cargo.lock
@@ -30,12 +28,12 @@ objects = true
 # that the port's Cargo.lock names these three revs.
 [sources.styx]
 git = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "48186131a9e856dca6f79add5be665ddb6a48134"
+ref = "ed278c844e2aa097d98b7f7c575d21aeb536d18b"
 objects = true
 
 [sources.lemnos]
 git = "https://github.com/Prometheus-Dynamics/Lemnos.git"
-ref = "1a89c1015b7b7e6e43ee0f91b42191bf7ef9bb73"
+ref = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 objects = true
 
 [sources.root]

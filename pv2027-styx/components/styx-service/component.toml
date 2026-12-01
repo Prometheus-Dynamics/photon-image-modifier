@@ -11,14 +11,14 @@ description = "the Styx camera service (styx-service), its config for PhotonVisi
 
 [sources.src]
 git = "https://github.com/Prometheus-Dynamics/Styx.git"
-# The Styx rev photon-styx (photonvision f462a702) is built against: wire v3, isp_second. Never a different rev from
-# photonvision.styx: the backend in the jar and this service speak one protocol.
-ref = "48186131a9e856dca6f79add5be665ddb6a48134"
+# Unified Styx `agy/waveshare` at ed278c84 (wire v3, isp_second, backends=["native"] scan fix,
+# Rust 1.100.1, Lemnos d90089c7, Daedalus 71b1e1f5, Orion b1f3f9e2). Matches photonvision.styx.
+ref = "ed278c844e2aa097d98b7f7c575d21aeb536d18b"
 
 # musl, static, as the image's other Rust components: styx-service links no C library and opens none at run time
 # (Styx, 2026-11-30).
 [sources.toolchain]
-rust = "1.99.0"
+rust = "1.100.1"
 targets = ["aarch64-unknown-linux-musl"]
 
 [sources.root]

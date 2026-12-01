@@ -27,9 +27,9 @@ PNPM := node $(DEPS)/pnpm/dist/pnpm.mjs
 GRADLE_HOME := $(CURDIR)/gradle-home
 GRADLE_DIST_SHA256 := 2ab2958f2a1e51120c326cad6f385153bb11ee93b3c216c5fccebfdfbb7ec6cb
 # The git revs the port's Cargo.lock records (checked by the cargo rule); they match the component's [sources].
-EIDOS_REV := 1e1d0a3c84db7b859bce9f18b7410915a45d5d21
-STYX_REV := 48186131a9e856dca6f79add5be665ddb6a48134
-LEMNOS_REV := 1a89c1015b7b7e6e43ee0f91b42191bf7ef9bb73
+EIDOS_REV := 2a419bfa3f575b3983d95461faf61967511e6ac9
+STYX_REV := ed278c844e2aa097d98b7f7c575d21aeb536d18b
+LEMNOS_REV := d90089c7e50256e9667255980b7bc8d495e2ad6f
 
 all: $(OUT)/maven $(OUT)/wrapper $(OUT)/toolchain $(OUT)/vendor $(OUT)/pnpm-store $(OUT)/docs-html
 

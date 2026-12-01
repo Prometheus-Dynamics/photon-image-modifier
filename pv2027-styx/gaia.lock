@@ -4,7 +4,7 @@ version = 1
 [source."extends.raze-base"]
 kind = "product"
 path = "../atlas/devices/products/raze-base/product.toml"
-digest = "sha256:d196e0571ffe3e3776291fa12e9e84d4e2d4ebab64f939e1388310a756bf86b9"
+digest = "sha256:8e211da5f6f80f17f4a158b82904ab7f20ff62f6a252502aa3175ff1639e99a2"
 
 [source."lemnos-ctl.root"]
 kind = "image"
@@ -14,34 +14,34 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."lemnos-ctl.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Lemnos"
-ref = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
-commit = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
+ref = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
+commit = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 
 [source."lemnos-ctl.toolchain.cargo"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:d7674918d28093097614cd9728b6ca60db9ea3038f640f0bd1e9a4188c7568ce"
+url = "https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
 
 [source."lemnos-ctl.toolchain.rustc"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rustc-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:77171ba2a0345fdf2abc4fedda55d6de078dae7a68527c28be8c77dcc9604bd5"
+url = "https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
 
 [source."lemnos-ctl.toolchain.std.aarch64-unknown-linux-musl"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-aarch64-unknown-linux-musl.tar.xz"
-digest = "sha256:ea8fd309578a09c9e12401621a470e6d6b1047f25933207fb8a39d66647d4561"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-aarch64-unknown-linux-musl.tar.xz"
+digest = "sha256:af15016b12ee0e63c54c6142c4dd141a6cdbd98cba2ccecbc1e1ab22eadc7353"
 
 [source."lemnos-ctl.toolchain.std.x86_64-unknown-linux-gnu"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:3e58dff2d0b72196b5ea4e90536e174d400de88564a52694686b81e091169933"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"
 
 [source."lemnos-module.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Lemnos"
-ref = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
-commit = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
+ref = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
+commit = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 
 [source."lemnos-orion.root"]
 kind = "image"
@@ -51,28 +51,28 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."lemnos-orion.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Lemnos"
-ref = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
-commit = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
+ref = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
+commit = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 
 [source."lemnos-orion.toolchain.cargo"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:d7674918d28093097614cd9728b6ca60db9ea3038f640f0bd1e9a4188c7568ce"
+url = "https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
 
 [source."lemnos-orion.toolchain.rustc"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rustc-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:77171ba2a0345fdf2abc4fedda55d6de078dae7a68527c28be8c77dcc9604bd5"
+url = "https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
 
 [source."lemnos-orion.toolchain.std.aarch64-unknown-linux-musl"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-aarch64-unknown-linux-musl.tar.xz"
-digest = "sha256:ea8fd309578a09c9e12401621a470e6d6b1047f25933207fb8a39d66647d4561"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-aarch64-unknown-linux-musl.tar.xz"
+digest = "sha256:af15016b12ee0e63c54c6142c4dd141a6cdbd98cba2ccecbc1e1ab22eadc7353"
 
 [source."lemnos-orion.toolchain.std.x86_64-unknown-linux-gnu"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:3e58dff2d0b72196b5ea4e90536e174d400de88564a52694686b81e091169933"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"
 
 [source."lemnos-restart.root"]
 kind = "image"
@@ -82,28 +82,28 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."lemnos-restart.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Lemnos"
-ref = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
-commit = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
+ref = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
+commit = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 
 [source."lemnos-restart.toolchain.cargo"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:d7674918d28093097614cd9728b6ca60db9ea3038f640f0bd1e9a4188c7568ce"
+url = "https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
 
 [source."lemnos-restart.toolchain.rustc"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rustc-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:77171ba2a0345fdf2abc4fedda55d6de078dae7a68527c28be8c77dcc9604bd5"
+url = "https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
 
 [source."lemnos-restart.toolchain.std.aarch64-unknown-linux-musl"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-aarch64-unknown-linux-musl.tar.xz"
-digest = "sha256:ea8fd309578a09c9e12401621a470e6d6b1047f25933207fb8a39d66647d4561"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-aarch64-unknown-linux-musl.tar.xz"
+digest = "sha256:af15016b12ee0e63c54c6142c4dd141a6cdbd98cba2ccecbc1e1ab22eadc7353"
 
 [source."lemnos-restart.toolchain.std.x86_64-unknown-linux-gnu"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:3e58dff2d0b72196b5ea4e90536e174d400de88564a52694686b81e091169933"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"
 
 [source."lemnos-slot-init.root"]
 kind = "image"
@@ -113,34 +113,34 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."lemnos-slot-init.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Lemnos"
-ref = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
-commit = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
+ref = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
+commit = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 
 [source."lemnos-slot-init.toolchain.cargo"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:d7674918d28093097614cd9728b6ca60db9ea3038f640f0bd1e9a4188c7568ce"
+url = "https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
 
 [source."lemnos-slot-init.toolchain.rustc"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rustc-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:77171ba2a0345fdf2abc4fedda55d6de078dae7a68527c28be8c77dcc9604bd5"
+url = "https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
 
 [source."lemnos-slot-init.toolchain.std.aarch64-unknown-linux-musl"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-aarch64-unknown-linux-musl.tar.xz"
-digest = "sha256:ea8fd309578a09c9e12401621a470e6d6b1047f25933207fb8a39d66647d4561"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-aarch64-unknown-linux-musl.tar.xz"
+digest = "sha256:af15016b12ee0e63c54c6142c4dd141a6cdbd98cba2ccecbc1e1ab22eadc7353"
 
 [source."lemnos-slot-init.toolchain.std.x86_64-unknown-linux-gnu"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:3e58dff2d0b72196b5ea4e90536e174d400de88564a52694686b81e091169933"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"
 
 [source."lemnos.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Lemnos"
-ref = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
-commit = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
+ref = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
+commit = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 
 [source."lemnosd.root"]
 kind = "image"
@@ -150,28 +150,28 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."lemnosd.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Lemnos"
-ref = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
-commit = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
+ref = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
+commit = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 
 [source."lemnosd.toolchain.cargo"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:d7674918d28093097614cd9728b6ca60db9ea3038f640f0bd1e9a4188c7568ce"
+url = "https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
 
 [source."lemnosd.toolchain.rustc"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rustc-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:77171ba2a0345fdf2abc4fedda55d6de078dae7a68527c28be8c77dcc9604bd5"
+url = "https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
 
 [source."lemnosd.toolchain.std.aarch64-unknown-linux-musl"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-aarch64-unknown-linux-musl.tar.xz"
-digest = "sha256:ea8fd309578a09c9e12401621a470e6d6b1047f25933207fb8a39d66647d4561"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-aarch64-unknown-linux-musl.tar.xz"
+digest = "sha256:af15016b12ee0e63c54c6142c4dd141a6cdbd98cba2ccecbc1e1ab22eadc7353"
 
 [source."lemnosd.toolchain.std.x86_64-unknown-linux-gnu"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:3e58dff2d0b72196b5ea4e90536e174d400de88564a52694686b81e091169933"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"
 
 [source."orion-recovery.root"]
 kind = "image"
@@ -181,28 +181,28 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."orion-recovery.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Orion.git"
-ref = "8d8c0a800b8dc885db860866c63df90c159d539b"
-commit = "8d8c0a800b8dc885db860866c63df90c159d539b"
+ref = "b1f3f9e2cf528c0e13213e1b32c9f2ca4b702099"
+commit = "b1f3f9e2cf528c0e13213e1b32c9f2ca4b702099"
 
 [source."orion-recovery.toolchain.cargo"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:d7674918d28093097614cd9728b6ca60db9ea3038f640f0bd1e9a4188c7568ce"
+url = "https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
 
 [source."orion-recovery.toolchain.rustc"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rustc-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:77171ba2a0345fdf2abc4fedda55d6de078dae7a68527c28be8c77dcc9604bd5"
+url = "https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
 
 [source."orion-recovery.toolchain.std.aarch64-unknown-linux-musl"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-aarch64-unknown-linux-musl.tar.xz"
-digest = "sha256:ea8fd309578a09c9e12401621a470e6d6b1047f25933207fb8a39d66647d4561"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-aarch64-unknown-linux-musl.tar.xz"
+digest = "sha256:af15016b12ee0e63c54c6142c4dd141a6cdbd98cba2ccecbc1e1ab22eadc7353"
 
 [source."orion-recovery.toolchain.std.x86_64-unknown-linux-gnu"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:3e58dff2d0b72196b5ea4e90536e174d400de88564a52694686b81e091169933"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"
 
 [source."orion-recovery.tools"]
 kind = "download"
@@ -217,28 +217,28 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."orion.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Orion.git"
-ref = "8d8c0a800b8dc885db860866c63df90c159d539b"
-commit = "8d8c0a800b8dc885db860866c63df90c159d539b"
+ref = "b1f3f9e2cf528c0e13213e1b32c9f2ca4b702099"
+commit = "b1f3f9e2cf528c0e13213e1b32c9f2ca4b702099"
 
 [source."orion.toolchain.cargo"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:d7674918d28093097614cd9728b6ca60db9ea3038f640f0bd1e9a4188c7568ce"
+url = "https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
 
 [source."orion.toolchain.rustc"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rustc-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:77171ba2a0345fdf2abc4fedda55d6de078dae7a68527c28be8c77dcc9604bd5"
+url = "https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
 
 [source."orion.toolchain.std.aarch64-unknown-linux-musl"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-aarch64-unknown-linux-musl.tar.xz"
-digest = "sha256:ea8fd309578a09c9e12401621a470e6d6b1047f25933207fb8a39d66647d4561"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-aarch64-unknown-linux-musl.tar.xz"
+digest = "sha256:af15016b12ee0e63c54c6142c4dd141a6cdbd98cba2ccecbc1e1ab22eadc7353"
 
 [source."orion.toolchain.std.x86_64-unknown-linux-gnu"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:3e58dff2d0b72196b5ea4e90536e174d400de88564a52694686b81e091169933"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"
 
 [source."orion.tools"]
 kind = "download"
@@ -263,7 +263,7 @@ digest = "sha256:83a2250da75acda4cabd497fe8067070d9161f8633c15bbf6be052f4b1284c4
 [source."photonvision-jre.root"]
 kind = "dockerfile"
 path = "../docker/build-styx/Dockerfile"
-digest = "sha256:d5acb58378a6f21a2a6de82c4e46b674e2e212a2b840d6515e95e44f0f547d9d"
+digest = "sha256:0275b05d508d7d64cc34f36bf44ae993fb0f7597e6fcdb762e59f07fc94f3a06"
 
 [source."photonvision-pv2027-styx.buildroot"]
 kind = "git"
@@ -274,20 +274,20 @@ commit = "d5180309b1b66ef3b8eaccca70ad69be8e0729a1"
 [source."photonvision.eidos"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Eidos.git"
-ref = "1e1d0a3c84db7b859bce9f18b7410915a45d5d21"
-commit = "1e1d0a3c84db7b859bce9f18b7410915a45d5d21"
+ref = "2a419bfa3f575b3983d95461faf61967511e6ac9"
+commit = "2a419bfa3f575b3983d95461faf61967511e6ac9"
 
 [source."photonvision.lemnos"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Lemnos.git"
-ref = "1a89c1015b7b7e6e43ee0f91b42191bf7ef9bb73"
-commit = "1a89c1015b7b7e6e43ee0f91b42191bf7ef9bb73"
+ref = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
+commit = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 
 [source."photonvision.photonvision"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/photonvision.git"
-ref = "f462a702cababca5c0d3a06bad046c719928dfaf"
-commit = "f462a702cababca5c0d3a06bad046c719928dfaf"
+ref = "296c5696960674ecbe6753d0fb8f69232296d4ed"
+commit = "296c5696960674ecbe6753d0fb8f69232296d4ed"
 
 [source."photonvision.pnpm"]
 kind = "download"
@@ -296,33 +296,33 @@ digest = "sha256:4d84d7b0e31c9054f61658795698070007d03b7238481e2161a562557aa9083
 
 [source."photonvision.prefetch"]
 kind = "fixed"
-inputs = "sha256:5e4d5316166a1571fdad9f900f34e50c4a96b26477f3a3ccb74a9b87ba0f75c2"
-digest = "sha256:93a79f55460f690a068a858b0aff1a72625a579d9f0c0e06c5d2761ed9f49c55"
+inputs = "sha256:d267c38c6e7f63bd2cb79db31a833735e402b63f72785cfa80dfff424eecefbf"
+digest = "sha256:2fc5ec3bb46e224c7c22ae14e8fb63d38634d62fe9336b1fda4d180cd8addc55"
 
 [source."photonvision.prefetch-make"]
 kind = "tree"
 path = "components/photonvision/prefetch"
-digest = "sha256:d768b3dab7ff04a628b2817ec94b9d869766ca4c9eae7c4e07f1fa844ef6c488"
+digest = "sha256:5fd291eacc5ae3dbe4c9f75d9c8bb3b127f2eea4b1d4908b4bd0eac11816639f"
 
 [source."photonvision.recipe"]
 kind = "tree"
 path = "components/photonvision/build"
-digest = "sha256:df64fbda0e44359b873ad0bc4409329c3ae82f4197a521db4284c2f08d2a57ae"
+digest = "sha256:472597d7ee3dd711bde9aac64b3b9114ceb2777bdeb7080e280333d52e3c24de"
 
 [source."photonvision.root"]
 kind = "dockerfile"
 path = "../docker/build-styx/Dockerfile"
-digest = "sha256:d5acb58378a6f21a2a6de82c4e46b674e2e212a2b840d6515e95e44f0f547d9d"
+digest = "sha256:0275b05d508d7d64cc34f36bf44ae993fb0f7597e6fcdb762e59f07fc94f3a06"
 
 [source."photonvision.styx"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "48186131a9e856dca6f79add5be665ddb6a48134"
-commit = "48186131a9e856dca6f79add5be665ddb6a48134"
+ref = "ed278c844e2aa097d98b7f7c575d21aeb536d18b"
+commit = "ed278c844e2aa097d98b7f7c575d21aeb536d18b"
 
 [source."raze-base.os.downloads"]
 kind = "downloads"
-inputs = "sha256:55b0cd33af84afbc9a4bcc92e827fc7a46c368d1bde21ee927012726028b70bb"
+inputs = "sha256:c16a0f840862f5ae6842cb50cb8bd0ab78fd60074b3ebe838a0004dc581471bb"
 files = [
   { path = "acl/acl-2.4.0.tar.xz", digest = "sha256:e661131456d2708a01c614a0f400e11d7d1bfaeb6f3e74b75bb980b72f0161a3", hashed = "hash-file", urls = ["https://download.savannah.nongnu.org/releases/acl/acl-2.4.0.tar.xz", "https://sources.buildroot.net/acl/acl-2.4.0.tar.xz", "https://sources.buildroot.net/acl-2.4.0.tar.xz"] },
   { path = "attr/attr-2.6.0.tar.xz", digest = "sha256:6c8a2148a7b85043b68492bce43316b0e2e214fc4e628c7ede078e76e216330b", hashed = "hash-file", urls = ["http://download.savannah.gnu.org/releases/attr/attr-2.6.0.tar.xz", "https://sources.buildroot.net/attr/attr-2.6.0.tar.xz", "https://sources.buildroot.net/attr-2.6.0.tar.xz"] },
@@ -386,8 +386,8 @@ files = [
 [source."raze-lemnos-board.lemnos"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Lemnos"
-ref = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
-commit = "dd0bc420cb4c3a17e285fe9f2e21476754c25756"
+ref = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
+commit = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 
 [source."raze-lemnos-board.root"]
 kind = "image"
@@ -396,18 +396,18 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 
 [source."raze-lemnos-board.toolchain.cargo"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:d7674918d28093097614cd9728b6ca60db9ea3038f640f0bd1e9a4188c7568ce"
+url = "https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
 
 [source."raze-lemnos-board.toolchain.rustc"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rustc-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:77171ba2a0345fdf2abc4fedda55d6de078dae7a68527c28be8c77dcc9604bd5"
+url = "https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
 
 [source."raze-lemnos-board.toolchain.std.x86_64-unknown-linux-gnu"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:3e58dff2d0b72196b5ea4e90536e174d400de88564a52694686b81e091169933"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"
 
 [source."raze.linux"]
 kind = "git"
@@ -451,25 +451,25 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."styx-service.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "48186131a9e856dca6f79add5be665ddb6a48134"
-commit = "48186131a9e856dca6f79add5be665ddb6a48134"
+ref = "ed278c844e2aa097d98b7f7c575d21aeb536d18b"
+commit = "ed278c844e2aa097d98b7f7c575d21aeb536d18b"
 
 [source."styx-service.toolchain.cargo"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:d7674918d28093097614cd9728b6ca60db9ea3038f640f0bd1e9a4188c7568ce"
+url = "https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
 
 [source."styx-service.toolchain.rustc"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rustc-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:77171ba2a0345fdf2abc4fedda55d6de078dae7a68527c28be8c77dcc9604bd5"
+url = "https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
 
 [source."styx-service.toolchain.std.aarch64-unknown-linux-musl"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-aarch64-unknown-linux-musl.tar.xz"
-digest = "sha256:ea8fd309578a09c9e12401621a470e6d6b1047f25933207fb8a39d66647d4561"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-aarch64-unknown-linux-musl.tar.xz"
+digest = "sha256:af15016b12ee0e63c54c6142c4dd141a6cdbd98cba2ccecbc1e1ab22eadc7353"
 
 [source."styx-service.toolchain.std.x86_64-unknown-linux-gnu"]
 kind = "download"
-url = "https://static.rust-lang.org/dist/rust-std-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
-digest = "sha256:3e58dff2d0b72196b5ea4e90536e174d400de88564a52694686b81e091169933"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"

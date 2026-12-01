@@ -1,0 +1,14 @@
+# PhotonVision's mDNS declaration for Orion (Atlas, 2026-12-01; the coordinator ruled the PV recipe owns it):
+# photonvision.local and its web page as _http._tcp on 5800. Orion reads /etc/orion/mdns.d from Orion I163 (4b61ed28)
+# on, and skips a whole file root does not own or anyone else can write: so root:root 0644, exactly. On an image with
+# /etc/orion/mdns.d, Atlas's board check requires photonvision.local to resolve to the board.
+version = 1
+name = "photonvision-mdns"
+description = "PhotonVision's mDNS name and web service for Orion: photonvision.local, _http._tcp 5800"
+
+[[install]]
+from = { file = "files/photonvision.conf" }
+to = "/etc/orion/mdns.d/photonvision.conf"
+mode = "0644"
+owner = "root"
+group = "root"

@@ -8,6 +8,7 @@ socket_mode = "660"
 # lemnosd's socket: its unit's RuntimeDirectory is /run/lemnos (etc/lemnos/lemnosd.env).
 lemnos_socket = "/run/lemnos/lemnosd.sock"
 # lemnos:<sensor device name in lemnosd>: the Raze board file's camera sensor is cam0-sensor.
+backends = ["native"]
 cameras = ["lemnos:cam0-sensor"]
 force = "native"
 
