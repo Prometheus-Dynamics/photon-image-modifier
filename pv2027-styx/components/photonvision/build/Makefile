@@ -55,6 +55,11 @@ $(GRADLE_HOME)/.ready: $(CURDIR)/offline-repo.gradle
 # toolchain, the JNI chain was disabled, and shadowJar with it.
 # pnpm (in the client build) must not prompt for node_modules removal: CI=true; node_modules is not copied.
 export CI := true
+# The version the jar reports (PhotonVersion.versionString, PV's General page). The source here has no .git (Gaia's
+# git source is a tree), so photonVersionFromGit finds nothing and the jar said "dev-unknown" (pv1495). It is PV's
+# own dev scheme for this source's commit: <next release>-dev.<git rev-list --count>+<sha8>, as Styx's build of the
+# same commit printed. Change it with the photonvision ref in component.toml.
+PV_VERSION := 2027.0.0-dev.2423+f462a702
 $(OUT)/photonvision-linuxarm64.jar: $(GRADLE_HOME)/.ready
 	mkdir -p $(OUT)
 	mkdir -p $(CURDIR)/pv
@@ -62,12 +67,12 @@ $(OUT)/photonvision-linuxarm64.jar: $(GRADLE_HOME)/.ready
 	# The docs built in the prefetch (Sphinx, pinned): the port's build.gradle bundles docs/build/html when it exists.
 	mkdir -p $(CURDIR)/pv/docs/build && cp -a $(PREFETCH)/docs-html $(CURDIR)/pv/docs/build/html
 	cd $(CURDIR)/pv && GRADLE_USER_HOME=$(GRADLE_HOME) ./gradlew --offline --no-daemon --project-cache-dir $(CURDIR)/project-cache \
-		-I $(CURDIR)/offline-repo.gradle -PArchOverride=linuxarm64 -PstyxBackend=true \
+		-I $(CURDIR)/offline-repo.gradle -PArchOverride=linuxarm64 -PstyxBackend=true -PversionString=$(PV_VERSION) \
 		:photon-targeting:jar :photon-server:shadowJar > $(CURDIR)/gradle-jar.log 2>&1; status=$$?; cat $(CURDIR)/gradle-jar.log; test $$status -eq 0
 	# Guard: shadowJar must have executed. A task reported SKIPPED, UP-TO-DATE or FROM-CACHE is not a jar built here.
 	grep -q '^> Task :photon-server:shadowJar$$' $(CURDIR)/gradle-jar.log || { echo 'photonvision: :photon-server:shadowJar was not executed (the jar chain was disabled or skipped)' >&2; exit 1; }
 	grep -q '^> Task :photon-targeting:jar$$' $(CURDIR)/gradle-jar.log || { echo 'photonvision: :photon-targeting:jar was not executed' >&2; exit 1; }
-	cp $(CURDIR)/pv/photon-server/build/libs/photonvision-*-linuxarm64.jar $@
+	cp $(CURDIR)/pv/photon-server/build/libs/photonvision-$(PV_VERSION)-linuxarm64.jar $@
 	test -f $@
 	unzip -l $@ | grep -q 'web/docs/index.html' || { echo 'photonvision jar has no web/docs/index.html' >&2; exit 1; }
 	unzip -l $@ | grep -q 'web/index.html' || { echo 'photonvision jar has no client web/index.html (the built UI)' >&2; exit 1; }

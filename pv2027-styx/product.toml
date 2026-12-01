@@ -11,11 +11,12 @@ extends = "../atlas/devices/products/raze-base/product.toml"
 [components]
 photonvision = "components/photonvision/component.toml"
 photonvision-jre = "components/photonvision-jre/component.toml"
+styx-service = "components/styx-service/component.toml"
 
 # The base's image is raze-base; this adds to it (its components, its settings), and names the app image.
 [[images]]
 name = "raze-base"
-components = ["photonvision", "photonvision-jre"]
+components = ["photonvision", "photonvision-jre", "styx-service"]
 
 [images.settings]
 id = "photonvision-pv2027-styx"

@@ -77,6 +77,13 @@ from = "photonvision-linuxarm64.jar"
 to = "/opt/photonvision/photonvision.jar"
 mode = "0644"
 
+# PV's OS image facts (OsImageData: General page "Image Version"), written by the build's caller from what it built:
+# the image version, the recipe commit, the product, the repo; given with --input image-metadata=PATH.
+[[install]]
+from = { input = "image-metadata" }
+to = "/opt/photonvision/image-metadata.json"
+mode = "0644"
+
 [[install]]
 from = { file = "files/photonvision.service" }
 to = "/etc/systemd/system/photonvision.service"
@@ -96,7 +103,8 @@ mode = "0644"
 name = "photonvision"
 uid = 950
 group = "photonvision"
-groups = ["appdata", "orion"]
+# styx: the Styx camera service's control and frame sockets (/run/styx, group styx, 660).
+groups = ["appdata", "orion", "styx"]
 home = "/data/app"
 
 [[groups]]

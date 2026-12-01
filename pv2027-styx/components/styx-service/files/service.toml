@@ -1,0 +1,27 @@
+# The Styx camera service's config (styx-service CONFIG; every key is checked, an unknown key is an error), for
+# PhotonVision on the Raze. From Styx, 2026-11-30.
+socket_dir = "/run/styx"
+# PhotonVision's user is in this group (its unit's SupplementaryGroups); the service fails at start, naming
+# socket_group, when its own user is not.
+socket_group = "styx"
+socket_mode = "660"
+# lemnosd's socket: its unit's RuntimeDirectory is /run/lemnos (etc/lemnos/lemnosd.env).
+lemnos_socket = "/run/lemnos/lemnosd.sock"
+# lemnos:<sensor device name in lemnosd>: the Raze board file's camera sensor is cam0-sensor.
+cameras = ["lemnos:cam0-sensor"]
+force = "native"
+
+[camera."lemnos:cam0-sensor"]
+width = 1280
+height = 800
+# Required for native; a rate above the mode's ceiling is answered with the ceiling.
+fps_milli = 60000
+exposure_us = 10000
+gain_milli = 1000
+# PV needs ISP outputs 0 and 1. aaa stays off (its default): PV sets exposure and gain over the control socket, and
+# the 3A loop would fight it.
+isp = "pisp"
+# Output 0: PV detects on its luma, at full size.
+isp_format = "NV12"
+# Output 1: PV's pyramid level.
+isp_second = "NV12:640x400"

@@ -1,0 +1,43 @@
+# The Styx camera service: one process per board, holding every camera (Styx crates/out/service/systemd at
+# 48186131, with the user, groups, ordering and sandbox Styx gave for the Raze, 2026-11-30).
+#
+# No start limits: the unit is restarted however often it fails. A camera that leaves is served again by the
+# service itself (with capped backoff); this unit only covers the process. lemnosd is wanted, not required: without
+# it the service lists no camera and lists again every 2 s. PhotonVision retries its list, so Before= is ordering only.
+[Unit]
+Description=Styx camera service
+After=lemnosd.service
+Wants=lemnosd.service
+Before=photonvision.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=styx
+Group=styx
+# lemnosd's socket.
+SupplementaryGroups=lemnos
+ExecStart=/usr/bin/styx-service /etc/styx/service.toml
+Restart=always
+RestartSec=1
+KillSignal=SIGTERM
+TimeoutStopSec=10
+RuntimeDirectory=styx
+RuntimeDirectoryMode=0750
+# Every buffer (receiver frames, PiSP back-end streams) comes from lemnosd over its socket as fds: no /dev node.
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

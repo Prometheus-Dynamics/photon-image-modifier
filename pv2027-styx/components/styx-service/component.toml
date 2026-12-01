@@ -1,0 +1,65 @@
+# The Styx camera service (pv1496): one process per board holding every camera, answering PhotonVision's Styx
+# backend on /run/styx/control.sock and handing it frames on the camera's sockets there. Without it PV's backend
+# retries forever and has no camera (pv1495 on Raze #1). Specified by Styx (2026-11-30): the binary, the config, the
+# unit, the user and groups, and the ordering below are theirs.
+#
+# In the PV product, not raze-base: the service is board-generic, but this config (manual exposure, aaa off, the
+# second ISP output at PV's pyramid size) is PhotonVision's, and nothing else on the Raze uses cameras yet.
+version = 1
+name = "styx-service"
+description = "the Styx camera service (styx-service), its config for PhotonVision, its unit and its user"
+
+[sources.src]
+git = "https://github.com/Prometheus-Dynamics/Styx.git"
+# The Styx rev photon-styx (photonvision f462a702) is built against: wire v3, isp_second. Never a different rev from
+# photonvision.styx: the backend in the jar and this service speak one protocol.
+ref = "48186131a9e856dca6f79add5be665ddb6a48134"
+
+# musl, static, as the image's other Rust components: styx-service links no C library and opens none at run time
+# (Styx, 2026-11-30).
+[sources.toolchain]
+rust = "1.99.0"
+targets = ["aarch64-unknown-linux-musl"]
+
+[sources.root]
+image = "docker.io/library/rust:1.99-slim"
+platform = "host"
+
+[build]
+builder = "rust"
+source = "src"
+
+[build.settings]
+package = "styx-service"
+profile = "release"
+
+[[install]]
+from = "bin/styx-service"
+to = "/usr/bin/styx-service"
+mode = "0755"
+
+[[install]]
+from = { file = "files/service.toml" }
+to = "/etc/styx/service.toml"
+mode = "0644"
+
+[[install]]
+from = { file = "files/styx-service.service" }
+to = "/usr/lib/systemd/system/styx-service.service"
+mode = "0644"
+
+# The service's user: its sockets are group styx, mode 660; lemnos: lemnosd's socket (/run/lemnos, 0750 lemnos).
+[[users]]
+name = "styx"
+uid = 951
+group = "styx"
+groups = ["lemnos"]
+home = "/"
+
+[[groups]]
+name = "styx"
+gid = 951
+
+[[services]]
+unit = "styx-service.service"
+enable = true

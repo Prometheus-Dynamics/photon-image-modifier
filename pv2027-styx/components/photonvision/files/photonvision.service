@@ -1,14 +1,15 @@
 [Unit]
 Description=Service that runs PhotonVision
-After=network.target
+After=network.target styx-service.service
 # Never give up: a vision service restarts for as long as the board runs (the failure rule), 5 s apart.
 StartLimitIntervalSec=0
 
 [Service]
 User=photonvision
 Group=photonvision
-# appdata: /data/app and /data/calibrations (raze-base IMPORT.md); orion: the comm core's socket.
-SupplementaryGroups=appdata orion
+# appdata: /data/app and /data/calibrations (raze-base IMPORT.md); orion: the comm core's socket; styx: the Styx
+# camera service's sockets in /run/styx.
+SupplementaryGroups=appdata orion styx
 # PhotonVision keeps its config under its working directory (PathManager: user.dir + photonvision_config), so the
 # working directory is the app's own directory on /data (the read-only root is never the working directory).
 WorkingDirectory=/data/app/photonvision
