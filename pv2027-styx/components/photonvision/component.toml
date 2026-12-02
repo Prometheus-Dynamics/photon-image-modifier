@@ -14,8 +14,9 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 # agy/pv1497: combines styx/pv-busybox-shell + styx/photon-styx-reconfigured + unified Rust 1.100.1 pins
 # + pv1499 fixes (OS hardwareConfig fallback/upgrade, Styx 100us exposure units, Styx format label instead
 # of Picam, full-colour NV12 raw preview & Driver Mode colour stream)
-# + pv1502 fixes (milli-gain formatting for red_gain/blue_gain, AWB reset to auto, keep styx-aaa AWB active on boot).
-ref = "8bce462f638b7a330819124453d291ba1295a15f"
+# + pv1502 fixes (milli-gain formatting for red_gain/blue_gain, AWB reset to auto, keep styx-aaa AWB active on boot)
+# + pv1503 fixes (0/90/180/270 frame orientation for raw/processed streams, AprilTag corners and 3D pose).
+ref = "2c4dbde2c611e3ba77e69a80fd2da2c2b5a468de"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"

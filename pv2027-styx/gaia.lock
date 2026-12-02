@@ -286,8 +286,8 @@ commit = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 [source."photonvision.photonvision"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/photonvision.git"
-ref = "8bce462f638b7a330819124453d291ba1295a15f"
-commit = "8bce462f638b7a330819124453d291ba1295a15f"
+ref = "2c4dbde2c611e3ba77e69a80fd2da2c2b5a468de"
+commit = "2c4dbde2c611e3ba77e69a80fd2da2c2b5a468de"
 
 [source."photonvision.pnpm"]
 kind = "download"
@@ -296,7 +296,7 @@ digest = "sha256:4d84d7b0e31c9054f61658795698070007d03b7238481e2161a562557aa9083
 
 [source."photonvision.prefetch"]
 kind = "fixed"
-inputs = "sha256:229843765e915a5ea59c775cb8ee4bcdb156f0f0c67d21e4bf379f154b50b40e"
+inputs = "sha256:d92d12db3fcb78c82e37941f836ece55f5c5b6a993fc0ef80f0b7b30ebb50982"
 digest = "sha256:2fc5ec3bb46e224c7c22ae14e8fb63d38634d62fe9336b1fda4d180cd8addc55"
 
 [source."photonvision.prefetch-make"]
