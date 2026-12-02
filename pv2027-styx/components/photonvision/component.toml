@@ -16,8 +16,10 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 # of Picam, full-colour NV12 raw preview & Driver Mode colour stream)
 # + pv1502 fixes (milli-gain formatting for red_gain/blue_gain, AWB reset to auto, keep styx-aaa AWB active on boot)
 # + pv1503 fixes (0/90/180/270 frame orientation for raw/processed streams, AprilTag corners and 3D pose)
-# + pv1504 pin sync (Styx 4e90ca47, Eidos 9ed9a1dd, Lemnos c2950b2a).
-ref = "f634a4d7931283366eaf3021339a596095ad200f"
+# + pv1504 pin sync (Styx 4e90ca47, Eidos 9ed9a1dd, Lemnos c2950b2a)
+# + pv1506 calibration fixes (live ChArUco/chessboard preview overlay + snapshot JPEGs, full BoardObservation
+#   objectPoints/reprojectionErrors/optimisedCameraToObject/optimizationInputs, and read-only OS default calibrations).
+ref = "ec76b1320c2f7ea24db76369d141886123c78a5c"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"

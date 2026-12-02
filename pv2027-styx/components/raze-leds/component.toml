@@ -2,8 +2,10 @@
 #
 # PhotonVision writes pin states (vision LED pin 13, status RGB pins 101-103) to /run/photonvision-os/led-{p}
 # using the POSIX /bin/sh custom GPIO commands in /opt/photonvision/photonvision_config/hardwareConfig.json.
-# pv-leds-ring (static musl Rust binary, std-only) decodes the status and drives Lemnos's `ring` (`pixels/1`,
-# 16 WS2812/SK6812 LEDs on pio-out:gpio=13) via lemnos-ctl without requiring bash, chmod, touch, or fractional sleep.
+# pv-leds-ring (static musl Rust binary) decodes the status, renders the smooth 40 FPS PhotonVision ring
+# animations (breathe, single/twin comets, alpha-over compositing), and drives Lemnos's `ring` (`pixels/1`,
+# 16 WS2812/SK6812 LEDs on pio-out:gpio=13, logical offset handled by lemnos-board.toml) directly in-process
+# over /run/lemnos/lemnosd.sock via lemnos-client.
 version = 1
 name = "raze-leds"
 description = "Raze hardwareConfig.json and Lemnos pixels/1 LED ring bridge (pv-leds-ring) for PhotonVision"
@@ -35,6 +37,11 @@ mode = "0755"
 [[install]]
 from = { file = "files/hardwareConfig.json" }
 to = "/opt/photonvision/photonvision_config/hardwareConfig.json"
+mode = "0644"
+
+[[install]]
+from = { file = "files/default_calibrations/lemnos_cam0-sensor/1280x800.json" }
+to = "/opt/photonvision/photonvision_config/default_calibrations/lemnos_cam0-sensor/1280x800.json"
 mode = "0644"
 
 [[install]]

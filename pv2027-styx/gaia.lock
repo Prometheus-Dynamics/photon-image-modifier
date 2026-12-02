@@ -286,8 +286,8 @@ commit = "c2950b2afa64e0e07f70e887ff63ff65bd7d6eef"
 [source."photonvision.photonvision"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/photonvision.git"
-ref = "f634a4d7931283366eaf3021339a596095ad200f"
-commit = "f634a4d7931283366eaf3021339a596095ad200f"
+ref = "ec76b1320c2f7ea24db76369d141886123c78a5c"
+commit = "ec76b1320c2f7ea24db76369d141886123c78a5c"
 
 [source."photonvision.pnpm"]
 kind = "download"
@@ -296,7 +296,7 @@ digest = "sha256:4d84d7b0e31c9054f61658795698070007d03b7238481e2161a562557aa9083
 
 [source."photonvision.prefetch"]
 kind = "fixed"
-inputs = "sha256:d9f67381a4e3400bf238544a770c806e8d5bb6413c9a8ad321a7f1a034f2ee2e"
+inputs = "sha256:8c379572e56e1ce4ccb178819c7769be0a4d9c83b9e6374a12df9ddf1e073fb8"
 digest = "sha256:5c6614c6146a99ee12a010a55b19803278f8ccee8446bf2183ad3e09d45c80c5"
 
 [source."photonvision.prefetch-make"]
@@ -307,7 +307,7 @@ digest = "sha256:de700141bca5404068f73777930adffbc0f92bca73f605e67f7ed770eaf7b8e
 [source."photonvision.recipe"]
 kind = "tree"
 path = "components/photonvision/build"
-digest = "sha256:a65ca4964086cad830ec94ea0241c156b7688a4e15ec7b583a936c8a7914b776"
+digest = "sha256:bf8d69f60239ec6479edcaa2a24769c41e08ff5d8fdc0413fc3743a4bbcf85e1"
 
 [source."photonvision.root"]
 kind = "dockerfile"
@@ -391,7 +391,7 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."raze-leds.src"]
 kind = "tree"
 path = "components/raze-leds/src"
-digest = "sha256:2a207a2b3e48cae84f3a5305023572ab65d4d63feed352341941d8a8e05e98d4"
+digest = "sha256:e74ac88890ab41e6643d610e566a51b550a3a477bc4500ff5d67d82079566236"
 
 [source."raze-leds.toolchain.cargo"]
 kind = "download"
