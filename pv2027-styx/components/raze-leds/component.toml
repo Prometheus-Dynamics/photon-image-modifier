@@ -1,0 +1,52 @@
+# Raze hardwareConfig.json + LED ring bridge (pv-leds-ring) for PhotonVision on unified Lemnos (pixels/1).
+#
+# PhotonVision writes pin states (vision LED pin 13, status RGB pins 101-103) to /run/photonvision-os/led-{p}
+# using the POSIX /bin/sh custom GPIO commands in /opt/photonvision/photonvision_config/hardwareConfig.json.
+# pv-leds-ring (static musl Rust binary, std-only) decodes the status and drives Lemnos's `ring` (`pixels/1`,
+# 16 WS2812/SK6812 LEDs on pio-out:gpio=13) via lemnos-ctl without requiring bash, chmod, touch, or fractional sleep.
+version = 1
+name = "raze-leds"
+description = "Raze hardwareConfig.json and Lemnos pixels/1 LED ring bridge (pv-leds-ring) for PhotonVision"
+
+[sources.src]
+path = "src"
+
+[sources.toolchain]
+rust = "1.100.1"
+targets = ["aarch64-unknown-linux-musl"]
+
+[sources.root]
+image = "docker.io/library/rust:1.99-slim"
+platform = "host"
+
+[build]
+builder = "rust"
+source = "src"
+
+[build.settings]
+package = "pv-leds-ring"
+profile = "release"
+
+[[install]]
+from = "bin/pv-leds-ring"
+to = "/usr/bin/pv-leds-ring"
+mode = "0755"
+
+[[install]]
+from = { file = "files/hardwareConfig.json" }
+to = "/opt/photonvision/photonvision_config/hardwareConfig.json"
+mode = "0644"
+
+[[install]]
+from = { file = "files/photonvision-leds.tmpfiles.conf" }
+to = "/usr/lib/tmpfiles.d/photonvision-leds.conf"
+mode = "0644"
+
+[[install]]
+from = { file = "files/photonvision-leds.service" }
+to = "/usr/lib/systemd/system/photonvision-leds.service"
+mode = "0644"
+
+[[services]]
+unit = "photonvision-leds.service"
+enable = true

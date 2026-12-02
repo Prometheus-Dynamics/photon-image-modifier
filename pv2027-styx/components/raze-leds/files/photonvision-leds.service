@@ -1,0 +1,21 @@
+[Unit]
+Description=Raze LED ring bridge for PhotonVision
+After=lemnosd.service
+Wants=lemnosd.service
+Before=photonvision.service
+# Never give up: retry forever if restarted (AGENTS.md failure rule).
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=photonvision
+Group=photonvision
+# lemnos: access to /run/lemnos/lemnosd.sock (0660 lemnos:lemnos) for the ring (pixels/1) device.
+SupplementaryGroups=lemnos
+ExecStart=/usr/bin/pv-leds-ring
+Restart=always
+RestartSec=2
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

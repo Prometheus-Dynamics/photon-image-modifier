@@ -1,0 +1,13 @@
+[package]
+name = "pv-leds-ring"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Raze LED ring bridge for PhotonVision on Lemnos pixels/1"
+publish = false
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true

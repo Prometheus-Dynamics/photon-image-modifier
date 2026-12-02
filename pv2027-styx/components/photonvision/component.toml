@@ -11,10 +11,10 @@ description = "PhotonVision 2027, Styx + Eidos backend: the linuxarm64 jar with 
 
 [sources.photonvision]
 git = "https://github.com/Prometheus-Dynamics/photonvision.git"
-# agy/pv1497: combines styx/pv-busybox-shell (ba20676d: busybox /bin/sh, first-boot camera auto-assignment,
-# real hostname/MAC without nmcli/vcgencmd) + styx/photon-styx-reconfigured (d72d1079: Reconfigured & run-time
-# modes) + unified Rust 1.100.1 pins (Eidos 2a419bfa, Styx ed278c84, Lemnos d90089c7).
-ref = "00ba8621dd49d1720f54e69f5d5168ba4e0469a3"
+# agy/pv1497: combines styx/pv-busybox-shell + styx/photon-styx-reconfigured + unified Rust 1.100.1 pins
+# + pv1499 fixes (OS hardwareConfig fallback/upgrade, Styx 100us exposure units, Styx format label instead
+# of Picam, full-colour NV12 raw preview & Driver Mode colour stream).
+ref = "d6bb4950476bd8dbff5674c57a65e9b0a432abfa"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"

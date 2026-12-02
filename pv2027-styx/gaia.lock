@@ -286,8 +286,8 @@ commit = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
 [source."photonvision.photonvision"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/photonvision.git"
-ref = "00ba8621dd49d1720f54e69f5d5168ba4e0469a3"
-commit = "00ba8621dd49d1720f54e69f5d5168ba4e0469a3"
+ref = "d6bb4950476bd8dbff5674c57a65e9b0a432abfa"
+commit = "d6bb4950476bd8dbff5674c57a65e9b0a432abfa"
 
 [source."photonvision.pnpm"]
 kind = "download"
@@ -296,7 +296,7 @@ digest = "sha256:4d84d7b0e31c9054f61658795698070007d03b7238481e2161a562557aa9083
 
 [source."photonvision.prefetch"]
 kind = "fixed"
-inputs = "sha256:6105bb9aaa7f27823cfd6f57307c90091ea9e8a0e710797bd07606b75eba0c1e"
+inputs = "sha256:3b29bb13772e5940a4d84379fa448d41f57602055b704e24c0eca9d592a85f6d"
 digest = "sha256:2fc5ec3bb46e224c7c22ae14e8fb63d38634d62fe9336b1fda4d180cd8addc55"
 
 [source."photonvision.prefetch-make"]
@@ -383,6 +383,36 @@ files = [
   { path = "zic/tzcode2026b.tar.gz", digest = "sha256:37e9ed8427f5d3521c22fc58e293cbfb043d70eedf1003870b33f363f61ca344", hashed = "first-fetch", urls = ["https://www.iana.org/time-zones/repository/releases/tzcode2026b.tar.gz", "https://sources.buildroot.net/zic/tzcode2026b.tar.gz", "https://sources.buildroot.net/tzcode2026b.tar.gz"] },
 ]
 
+[source."raze-leds.root"]
+kind = "image"
+reference = "docker.io/library/rust:1.99-slim"
+digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d7"
+
+[source."raze-leds.src"]
+kind = "tree"
+path = "components/raze-leds/src"
+digest = "sha256:2a207a2b3e48cae84f3a5305023572ab65d4d63feed352341941d8a8e05e98d4"
+
+[source."raze-leds.toolchain.cargo"]
+kind = "download"
+url = "https://static.rust-lang.org/dist/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
+
+[source."raze-leds.toolchain.rustc"]
+kind = "download"
+url = "https://static.rust-lang.org/dist/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
+
+[source."raze-leds.toolchain.std.aarch64-unknown-linux-musl"]
+kind = "download"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-aarch64-unknown-linux-musl.tar.xz"
+digest = "sha256:af15016b12ee0e63c54c6142c4dd141a6cdbd98cba2ccecbc1e1ab22eadc7353"
+
+[source."raze-leds.toolchain.std.x86_64-unknown-linux-gnu"]
+kind = "download"
+url = "https://static.rust-lang.org/dist/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz"
+digest = "sha256:27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"
+
 [source."raze-lemnos-board.lemnos"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Lemnos"
@@ -451,8 +481,8 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."styx-service.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "ed278c844e2aa097d98b7f7c575d21aeb536d18b"
-commit = "ed278c844e2aa097d98b7f7c575d21aeb536d18b"
+ref = "3679223cb13633559994d2e19436bbef6e431354"
+commit = "3679223cb13633559994d2e19436bbef6e431354"
 
 [source."styx-service.toolchain.cargo"]
 kind = "download"

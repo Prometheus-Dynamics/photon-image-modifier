@@ -13,11 +13,12 @@ photonvision = "components/photonvision/component.toml"
 photonvision-jre = "components/photonvision-jre/component.toml"
 styx-service = "components/styx-service/component.toml"
 photonvision-mdns = "components/photonvision-mdns/component.toml"
+raze-leds = "components/raze-leds/component.toml"
 
 # The base's image is raze-base; this adds to it (its components, its settings), and names the app image.
 [[images]]
 name = "raze-base"
-components = ["photonvision", "photonvision-jre", "styx-service", "photonvision-mdns"]
+components = ["photonvision", "photonvision-jre", "styx-service", "photonvision-mdns", "raze-leds"]
 
 [images.settings]
 id = "photonvision-pv2027-styx"
