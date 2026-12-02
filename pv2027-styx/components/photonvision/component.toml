@@ -14,7 +14,7 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 # agy/pv1497: combines styx/pv-busybox-shell (ba20676d: busybox /bin/sh, first-boot camera auto-assignment,
 # real hostname/MAC without nmcli/vcgencmd) + styx/photon-styx-reconfigured (d72d1079: Reconfigured & run-time
 # modes) + unified Rust 1.100.1 pins (Eidos 2a419bfa, Styx ed278c84, Lemnos d90089c7).
-ref = "296c5696960674ecbe6753d0fb8f69232296d4ed"
+ref = "00ba8621dd49d1720f54e69f5d5168ba4e0469a3"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
