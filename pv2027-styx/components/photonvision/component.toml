@@ -13,8 +13,9 @@ description = "PhotonVision 2027, Styx + Eidos backend: the linuxarm64 jar with 
 git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 # agy/pv1497: combines styx/pv-busybox-shell + styx/photon-styx-reconfigured + unified Rust 1.100.1 pins
 # + pv1499 fixes (OS hardwareConfig fallback/upgrade, Styx 100us exposure units, Styx format label instead
-# of Picam, full-colour NV12 raw preview & Driver Mode colour stream).
-ref = "d6bb4950476bd8dbff5674c57a65e9b0a432abfa"
+# of Picam, full-colour NV12 raw preview & Driver Mode colour stream)
+# + pv1502 fixes (milli-gain formatting for red_gain/blue_gain, AWB reset to auto, keep styx-aaa AWB active on boot).
+ref = "8bce462f638b7a330819124453d291ba1295a15f"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
