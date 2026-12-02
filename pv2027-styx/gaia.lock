@@ -307,7 +307,7 @@ digest = "sha256:de700141bca5404068f73777930adffbc0f92bca73f605e67f7ed770eaf7b8e
 [source."photonvision.recipe"]
 kind = "tree"
 path = "components/photonvision/build"
-digest = "sha256:472597d7ee3dd711bde9aac64b3b9114ceb2777bdeb7080e280333d52e3c24de"
+digest = "sha256:a65ca4964086cad830ec94ea0241c156b7688a4e15ec7b583a936c8a7914b776"
 
 [source."photonvision.root"]
 kind = "dockerfile"
