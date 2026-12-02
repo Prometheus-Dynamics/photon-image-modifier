@@ -11,9 +11,9 @@ description = "the Styx camera service (styx-service), its config for PhotonVisi
 
 [sources.src]
 git = "https://github.com/Prometheus-Dynamics/Styx.git"
-# Styx origin/next at 3c5142a6 (1280x720 Branch::One Lanczos3 default resampler + isp down stderr log,
-# on top of 3679223c 144 FPS mode-1 BGGR -> BAYER16 PiSP fix and unified Rust 1.100.1 stack).
-ref = "3c5142a6bb685278ec6abcce0226c226c7283810"
+# Synced Styx `next` at 4e90ca47 (SIMD PiSP + mode-switch handshake race fixes,
+# pinned to Lemnos c2950b2a, Daedalus a98ae944, Orion e31152f6).
+ref = "4e90ca47c30ae40d8e9b8125b70ff52b722fd7c7"
 
 # musl, static, as the image's other Rust components: styx-service links no C library and opens none at run time
 # (Styx, 2026-11-30).

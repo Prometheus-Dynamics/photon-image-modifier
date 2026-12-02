@@ -15,13 +15,14 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 # + pv1499 fixes (OS hardwareConfig fallback/upgrade, Styx 100us exposure units, Styx format label instead
 # of Picam, full-colour NV12 raw preview & Driver Mode colour stream)
 # + pv1502 fixes (milli-gain formatting for red_gain/blue_gain, AWB reset to auto, keep styx-aaa AWB active on boot)
-# + pv1503 fixes (0/90/180/270 frame orientation for raw/processed streams, AprilTag corners and 3D pose).
-ref = "2c4dbde2c611e3ba77e69a80fd2da2c2b5a468de"
+# + pv1503 fixes (0/90/180/270 frame orientation for raw/processed streams, AprilTag corners and 3D pose)
+# + pv1504 pin sync (Styx 4e90ca47, Eidos 9ed9a1dd, Lemnos c2950b2a).
+ref = "f634a4d7931283366eaf3021339a596095ad200f"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
-# Unified Eidos `agy/waveshare` at 2a419bfa (Pass #8 BEAT-NAPA + AArch64 NEON tile_extrema).
-ref = "2a419bfa3f575b3983d95461faf61967511e6ac9"
+# Synced Eidos `next` at 9ed9a1dd (pinned to Styx 4e90ca47, Daedalus a98ae944, Lemnos c2950b2a).
+ref = "9ed9a1ddb6842578d64a5a909fbefa5183bb93d3"
 objects = true
 
 # Styx and Lemnos, the two other GitHub git dependencies of photon-styx (public repos), at the revs the port's Cargo.lock
@@ -30,12 +31,12 @@ objects = true
 # that the port's Cargo.lock names these three revs.
 [sources.styx]
 git = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "ed278c844e2aa097d98b7f7c575d21aeb536d18b"
+ref = "4e90ca47c30ae40d8e9b8125b70ff52b722fd7c7"
 objects = true
 
 [sources.lemnos]
 git = "https://github.com/Prometheus-Dynamics/Lemnos.git"
-ref = "d90089c7e50256e9667255980b7bc8d495e2ad6f"
+ref = "c2950b2afa64e0e07f70e887ff63ff65bd7d6eef"
 objects = true
 
 [sources.root]
