@@ -26,3 +26,7 @@ isp = "pisp"
 isp_format = "NV12"
 # Output 1: PV's pyramid level.
 isp_second = "NV12:640x400"
+# Real-hardware Raze #1 OV9782 tuning (ColorChecker 24 + Opple Light Master III + dark 1x):
+# runs AWB + CCM + black level + noise from /etc/styx/tuning/ov9782.toml while PV's manual exposure/gain overrides AE.
+aaa = true
+tuning = "ov9782.toml"

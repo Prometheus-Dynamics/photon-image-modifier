@@ -481,8 +481,8 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."styx-service.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "3679223cb13633559994d2e19436bbef6e431354"
-commit = "3679223cb13633559994d2e19436bbef6e431354"
+ref = "3c5142a6bb685278ec6abcce0226c226c7283810"
+commit = "3c5142a6bb685278ec6abcce0226c226c7283810"
 
 [source."styx-service.toolchain.cargo"]
 kind = "download"

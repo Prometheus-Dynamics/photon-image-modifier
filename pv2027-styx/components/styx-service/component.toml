@@ -11,9 +11,9 @@ description = "the Styx camera service (styx-service), its config for PhotonVisi
 
 [sources.src]
 git = "https://github.com/Prometheus-Dynamics/Styx.git"
-# Styx origin/next at 3679223c (144 FPS mode-1 8-bit BGGR -> BAYER16 PiSP fix on top of unified wire v3,
-# isp_second, backends=["native"] scan fix, Rust 1.100.1, Lemnos d90089c7, Daedalus 71b1e1f5, Orion b1f3f9e2).
-ref = "3679223cb13633559994d2e19436bbef6e431354"
+# Styx origin/next at 3c5142a6 (1280x720 Branch::One Lanczos3 default resampler + isp down stderr log,
+# on top of 3679223c 144 FPS mode-1 BGGR -> BAYER16 PiSP fix and unified Rust 1.100.1 stack).
+ref = "3c5142a6bb685278ec6abcce0226c226c7283810"
 
 # musl, static, as the image's other Rust components: styx-service links no C library and opens none at run time
 # (Styx, 2026-11-30).
@@ -42,6 +42,13 @@ mode = "0755"
 from = { file = "files/service.toml" }
 to = "/etc/styx/service.toml"
 mode = "0644"
+
+[[install]]
+from = { file = "files/ov9782.toml" }
+to = "/etc/styx/tuning/ov9782.toml"
+mode = "0644"
+owner = "root"
+group = "root"
 
 [[install]]
 from = { file = "files/styx-service.service" }
