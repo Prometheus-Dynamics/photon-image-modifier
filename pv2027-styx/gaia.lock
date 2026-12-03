@@ -274,8 +274,8 @@ commit = "d5180309b1b66ef3b8eaccca70ad69be8e0729a1"
 [source."photonvision.eidos"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Eidos.git"
-ref = "b6dbe2a6b252ed1d9dee1fb8103036bb82e55a95"
-commit = "b6dbe2a6b252ed1d9dee1fb8103036bb82e55a95"
+ref = "71106b3cdee7c32d445983e3e072e0428bdde986"
+commit = "71106b3cdee7c32d445983e3e072e0428bdde986"
 
 [source."photonvision.lemnos"]
 kind = "git"
@@ -286,8 +286,8 @@ commit = "c2950b2afa64e0e07f70e887ff63ff65bd7d6eef"
 [source."photonvision.photonvision"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/photonvision.git"
-ref = "6baa5d1ef104d4afae8a4f34fc48e3bf48d458b1"
-commit = "6baa5d1ef104d4afae8a4f34fc48e3bf48d458b1"
+ref = "c1a6d0c9cc9040744b12a50d08da50f701f3f895"
+commit = "c1a6d0c9cc9040744b12a50d08da50f701f3f895"
 
 [source."photonvision.pnpm"]
 kind = "download"
@@ -296,18 +296,18 @@ digest = "sha256:4d84d7b0e31c9054f61658795698070007d03b7238481e2161a562557aa9083
 
 [source."photonvision.prefetch"]
 kind = "fixed"
-inputs = "sha256:888929b3ebece80a7cc1a47e96ac8b034ca12e681592c589f8f7487179049d05"
-digest = "sha256:2ba5ee887bc49408522cd8d8d1a35dc044ce58691e3c72f99f9245e8a1704080"
+inputs = "sha256:ac0468ac7a23baf309ef23c8e5b9326a48bd9f01ea0a29234dd613e61174fd68"
+digest = "sha256:7700eadeaf9b6cc7061cc9970aa10df31e81f1b10c07837e8430340ea9791778"
 
 [source."photonvision.prefetch-make"]
 kind = "tree"
 path = "components/photonvision/prefetch"
-digest = "sha256:803d5a2a247f425cc58f756d72124a1bf7afa95e31dd9532cd93bd85fe2dd856"
+digest = "sha256:49c2b6a5fe23f7e057fb65bac5f8afd24fde6760f9eafa5947c98975c7b588c6"
 
 [source."photonvision.recipe"]
 kind = "tree"
 path = "components/photonvision/build"
-digest = "sha256:0160cd95776a4d1bf01103d772ecbfa300d42872b7a79bd082cd73b0f9da7436"
+digest = "sha256:0481786f7c4b3f3797eb289624e5d2354c8afe994e645dba563cd54612f6ce9a"
 
 [source."photonvision.root"]
 kind = "dockerfile"
