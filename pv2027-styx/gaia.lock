@@ -286,8 +286,8 @@ commit = "c2950b2afa64e0e07f70e887ff63ff65bd7d6eef"
 [source."photonvision.photonvision"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/photonvision.git"
-ref = "f00988e0332ceef312be4b31e1372d11ea21ac25"
-commit = "f00988e0332ceef312be4b31e1372d11ea21ac25"
+ref = "7fb4fa1f928553f676e8194c0c5c0422bdc266cf"
+commit = "7fb4fa1f928553f676e8194c0c5c0422bdc266cf"
 
 [source."photonvision.pnpm"]
 kind = "download"
@@ -296,7 +296,7 @@ digest = "sha256:4d84d7b0e31c9054f61658795698070007d03b7238481e2161a562557aa9083
 
 [source."photonvision.prefetch"]
 kind = "fixed"
-inputs = "sha256:1b579b9a2ec22d0cad39dde2ae622c7bc00a0132d18fbd46baa338f78409cbad"
+inputs = "sha256:f8d092bc15e4a1849338acca7407274efd151e81febd64ad02fbfd8a2e7e125d"
 digest = "sha256:5c6614c6146a99ee12a010a55b19803278f8ccee8446bf2183ad3e09d45c80c5"
 
 [source."photonvision.prefetch-make"]
@@ -307,7 +307,7 @@ digest = "sha256:de700141bca5404068f73777930adffbc0f92bca73f605e67f7ed770eaf7b8e
 [source."photonvision.recipe"]
 kind = "tree"
 path = "components/photonvision/build"
-digest = "sha256:3617a4b522d7a1eb5452dc8ba7cbad1a509f47cb6584be276f1997ea4fa7be68"
+digest = "sha256:e2afcfc22ab1ce5e1e14dec76720a299502718acfdd8cec439001cb4da4f28ca"
 
 [source."photonvision.root"]
 kind = "dockerfile"
@@ -481,8 +481,8 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."styx-service.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "7333c330fdc0ae7afd19500418ad14df39aeff33"
-commit = "7333c330fdc0ae7afd19500418ad14df39aeff33"
+ref = "d85cc7a0df7b97830f789f0ba736ad97b749a53f"
+commit = "d85cc7a0df7b97830f789f0ba736ad97b749a53f"
 
 [source."styx-service.toolchain.cargo"]
 kind = "download"
