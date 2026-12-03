@@ -24,8 +24,8 @@ gain_milli = 1000
 isp = "pisp"
 # Output 0: PV detects on its luma, at full size.
 isp_format = "NV12"
-# Output 1: PV's pyramid level.
-isp_second = "NV12:640x400"
+# Output 1: PV's pyramid level (aspect-preserving width 640: 1280x800->640x400, 1280x720->640x360, 640x400->640x400).
+isp_second = "NV12:640x0"
 # Real-hardware Raze #1 OV9782 tuning (ColorChecker 24 + Opple Light Master III + dark 1x):
 # runs AWB + CCM + black level + noise from /etc/styx/tuning/ov9782.toml while PV's manual exposure/gain overrides AE.
 aaa = true

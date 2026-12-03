@@ -18,8 +18,9 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 # + pv1503 fixes (0/90/180/270 frame orientation for raw/processed streams, AprilTag corners and 3D pose)
 # + pv1504 pin sync (Styx 4e90ca47, Eidos 9ed9a1dd, Lemnos c2950b2a)
 # + pv1506 calibration fixes (live ChArUco/chessboard preview overlay + snapshot JPEGs, full BoardObservation
-#   objectPoints/reprojectionErrors/optimisedCameraToObject/optimizationInputs, and read-only OS default calibrations).
-ref = "ec76b1320c2f7ea24db76369d141886123c78a5c"
+#   objectPoints/reprojectionErrors/optimisedCameraToObject/optimizationInputs, and read-only OS default calibrations)
+# + pv1507 fixes (VisionLED led-brightness persistence, independent scale_x/scale_y overlays, 640x400 calibration UI).
+ref = "d28cce44110ed999a241bc9cb5a9269be8ab1597"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
