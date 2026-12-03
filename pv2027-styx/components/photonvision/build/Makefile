@@ -59,7 +59,7 @@ export CI := true
 # git source is a tree), so photonVersionFromGit finds nothing and the jar said "dev-unknown" (pv1495). It is PV's
 # own dev scheme for this source's commit: <next release>-dev.<git rev-list --count>+<sha8>, as Styx's build of the
 # same commit printed. Change it with the photonvision ref in component.toml.
-PV_VERSION := 2027.0.0-dev.2440+d28cce44
+PV_VERSION := 2027.0.0-dev.2441+f00988e0
 $(OUT)/photonvision-linuxarm64.jar: $(GRADLE_HOME)/.ready
 	mkdir -p $(OUT)
 	mkdir -p $(CURDIR)/pv
