@@ -63,7 +63,7 @@ dd if="$WORK/disk.img" of="$WORK/p1.fat" bs=512 skip="$p1_start" count="$p1_size
 # Deterministic FAT timestamps (1980-01-01 00:00:00 UTC)
 cp "$UPD_SRC" "$WORK/pieeprom.upd"
 cp "$SIG_SRC" "$WORK/pieeprom.sig"
-touch -u -d "1980-01-01 00:00:00 UTC" "$WORK/pieeprom.upd" "$WORK/pieeprom.sig"
+touch -d "1980-01-01 00:00:00 UTC" "$WORK/pieeprom.upd" "$WORK/pieeprom.sig"
 
 TZ=UTC mcopy -m -i "$WORK/p1.fat" "$WORK/pieeprom.upd" ::/pieeprom.upd
 TZ=UTC mcopy -m -i "$WORK/p1.fat" "$WORK/pieeprom.sig" ::/pieeprom.sig
