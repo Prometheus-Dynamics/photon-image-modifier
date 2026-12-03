@@ -274,8 +274,8 @@ commit = "d5180309b1b66ef3b8eaccca70ad69be8e0729a1"
 [source."photonvision.eidos"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Eidos.git"
-ref = "9ed9a1ddb6842578d64a5a909fbefa5183bb93d3"
-commit = "9ed9a1ddb6842578d64a5a909fbefa5183bb93d3"
+ref = "b6dbe2a6b252ed1d9dee1fb8103036bb82e55a95"
+commit = "b6dbe2a6b252ed1d9dee1fb8103036bb82e55a95"
 
 [source."photonvision.lemnos"]
 kind = "git"
@@ -286,8 +286,8 @@ commit = "c2950b2afa64e0e07f70e887ff63ff65bd7d6eef"
 [source."photonvision.photonvision"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/photonvision.git"
-ref = "7fb4fa1f928553f676e8194c0c5c0422bdc266cf"
-commit = "7fb4fa1f928553f676e8194c0c5c0422bdc266cf"
+ref = "6baa5d1ef104d4afae8a4f34fc48e3bf48d458b1"
+commit = "6baa5d1ef104d4afae8a4f34fc48e3bf48d458b1"
 
 [source."photonvision.pnpm"]
 kind = "download"
@@ -296,18 +296,18 @@ digest = "sha256:4d84d7b0e31c9054f61658795698070007d03b7238481e2161a562557aa9083
 
 [source."photonvision.prefetch"]
 kind = "fixed"
-inputs = "sha256:f8d092bc15e4a1849338acca7407274efd151e81febd64ad02fbfd8a2e7e125d"
-digest = "sha256:5c6614c6146a99ee12a010a55b19803278f8ccee8446bf2183ad3e09d45c80c5"
+inputs = "sha256:888929b3ebece80a7cc1a47e96ac8b034ca12e681592c589f8f7487179049d05"
+digest = "sha256:2ba5ee887bc49408522cd8d8d1a35dc044ce58691e3c72f99f9245e8a1704080"
 
 [source."photonvision.prefetch-make"]
 kind = "tree"
 path = "components/photonvision/prefetch"
-digest = "sha256:de700141bca5404068f73777930adffbc0f92bca73f605e67f7ed770eaf7b8ef"
+digest = "sha256:803d5a2a247f425cc58f756d72124a1bf7afa95e31dd9532cd93bd85fe2dd856"
 
 [source."photonvision.recipe"]
 kind = "tree"
 path = "components/photonvision/build"
-digest = "sha256:e2afcfc22ab1ce5e1e14dec76720a299502718acfdd8cec439001cb4da4f28ca"
+digest = "sha256:0160cd95776a4d1bf01103d772ecbfa300d42872b7a79bd082cd73b0f9da7436"
 
 [source."photonvision.root"]
 kind = "dockerfile"
@@ -481,8 +481,8 @@ digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d
 [source."styx-service.src"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "d85cc7a0df7b97830f789f0ba736ad97b749a53f"
-commit = "d85cc7a0df7b97830f789f0ba736ad97b749a53f"
+ref = "a7499e6d9617a5e9942d5fa741348f339bd74240"
+commit = "a7499e6d9617a5e9942d5fa741348f339bd74240"
 
 [source."styx-service.toolchain.cargo"]
 kind = "download"

@@ -11,6 +11,6 @@
   "setPWMCommand": "echo {v} > /run/photonvision-os/led-{p}",
   "setPWMFrequencyCommand": "true",
   "releaseGPIOCommand": "true",
-  "restartHardwareCommand": "",
+  "restartHardwareCommand": "/usr/bin/lemnos-ctl call reboot reboot",
   "vendorFOV": -1
 }

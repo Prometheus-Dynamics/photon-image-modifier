@@ -8,8 +8,8 @@ StartLimitIntervalSec=0
 User=photonvision
 Group=photonvision
 # appdata: /data/app and /data/calibrations (raze-base IMPORT.md); orion: the comm core's socket; styx: the Styx
-# camera service's sockets in /run/styx.
-SupplementaryGroups=appdata orion styx
+# camera service's sockets in /run/styx; lemnos: /run/lemnos/lemnosd.sock (for system-reboot via lemnos-ctl).
+SupplementaryGroups=appdata orion styx lemnos
 # PhotonVision keeps its config under its working directory (PathManager: user.dir + photonvision_config), so the
 # working directory is the app's own directory on /data (the read-only root is never the working directory).
 WorkingDirectory=/data/app/photonvision
@@ -18,10 +18,9 @@ Nice=-10
 # photonvision.service.d overrides; most boards have no CPUs 4-7.
 # AllowedCPUs=4-7
 ExecStart=/usr/bin/java -Xmx512m -jar /opt/photonvision/photonvision.jar
-ExecStop=/bin/systemctl kill photonvision
 Type=simple
-Restart=on-failure
-RestartSec=5
+Restart=always
+RestartSec=2
 
 [Install]
 WantedBy=multi-user.target
