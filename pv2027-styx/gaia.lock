@@ -286,8 +286,8 @@ commit = "c2950b2afa64e0e07f70e887ff63ff65bd7d6eef"
 [source."photonvision.photonvision"]
 kind = "git"
 url = "https://github.com/Prometheus-Dynamics/photonvision.git"
-ref = "c1a6d0c9cc9040744b12a50d08da50f701f3f895"
-commit = "c1a6d0c9cc9040744b12a50d08da50f701f3f895"
+ref = "0e3e20b19531d40d5b2bbaf42b2651aa7c4ce88d"
+commit = "0e3e20b19531d40d5b2bbaf42b2651aa7c4ce88d"
 
 [source."photonvision.pnpm"]
 kind = "download"
@@ -296,7 +296,7 @@ digest = "sha256:4d84d7b0e31c9054f61658795698070007d03b7238481e2161a562557aa9083
 
 [source."photonvision.prefetch"]
 kind = "fixed"
-inputs = "sha256:ac0468ac7a23baf309ef23c8e5b9326a48bd9f01ea0a29234dd613e61174fd68"
+inputs = "sha256:5a3bcd69071f97fe8de0588f4f53cc560d9ff160e0878d9603760ec0b1feac0e"
 digest = "sha256:7700eadeaf9b6cc7061cc9970aa10df31e81f1b10c07837e8430340ea9791778"
 
 [source."photonvision.prefetch-make"]
@@ -307,7 +307,7 @@ digest = "sha256:49c2b6a5fe23f7e057fb65bac5f8afd24fde6760f9eafa5947c98975c7b588c
 [source."photonvision.recipe"]
 kind = "tree"
 path = "components/photonvision/build"
-digest = "sha256:0481786f7c4b3f3797eb289624e5d2354c8afe994e645dba563cd54612f6ce9a"
+digest = "sha256:3dda881f39b0fff8934aefa422b8a0f073d34e006e9bc70a2fcb5c80d7fd13d5"
 
 [source."photonvision.root"]
 kind = "dockerfile"

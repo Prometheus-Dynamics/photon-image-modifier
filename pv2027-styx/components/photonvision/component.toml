@@ -27,7 +27,7 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 # + pv1512 beta fixes (outlier-trimmed calibration solve, Eidos 71106b3c, OV9782 camera name +
 #   legacy config migration, stale-bundle auto-reload & Plotly error guard, getCalibImages DTO,
 #   calibration resolution dropdown fix, 3 JSON-only default calibrations).
-ref = "c1a6d0c9cc9040744b12a50d08da50f701f3f895"
+ref = "0e3e20b19531d40d5b2bbaf42b2651aa7c4ce88d"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
