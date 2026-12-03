@@ -1,9 +1,10 @@
 //! Raze LED ring bridge for PhotonVision on unified Lemnos (`pixels/1`).
 //!
-//! PhotonVision drives its vision LED (pin 13) and status RGB LED (pins 101, 102, 103) through
-//! custom GPIO commands in `hardwareConfig.json` that write pin states into `/run/photonvision-os`:
+//! PhotonVision drives its vision LED (pin 13), status RGB LED (pins 101, 102, 103), and master
+//! LED ring brightness (`led-brightness`) into `/run/photonvision-os`:
 //!   - `led-13`: vision illumination (`0.0..1.0` or `true`/`false`)
 //!   - `led-101`, `led-102`, `led-103`: status RGB (`true`/`false`, updated every 150 ms as 2-on/1-off)
+//!   - `led-brightness`: master ring brightness fraction (`0.0..1.0`, default `1.0` if absent)
 //!
 //! This daemon samples those files every 100 ms over a 1 s rolling window, renders the original
 //! smooth `lemnos-light` PhotonVision ring animations at 40 FPS (`25 ms` frames) with smooth
@@ -428,8 +429,64 @@ impl LemnosRing {
     }
 }
 
+/// Parses `led-brightness` text as an explicit master brightness fraction in `[0.0, 1.0]`.
+/// Returns `None` when empty or unparseable so callers can fall back to `1.0` (full brightness).
+fn parse_brightness(raw: &str) -> Option<f32> {
+    let s = raw.trim();
+    match s {
+        "" => None,
+        "false" => Some(0.0),
+        "true" => Some(1.0),
+        _ => {
+            let v: f32 = s.parse().ok()?;
+            if v.is_finite() {
+                Some(v.clamp(0.0, 1.0))
+            } else {
+                None
+            }
+        }
+    }
+}
+
+fn brightness_to_q16(frac: f32) -> u32 {
+    (frac.clamp(0.0, 1.0) * (ONE as f32)).round() as u32
+}
+
+/// Smoothly slews Q16 brightness toward `target` (completing a full 0..100% sweep in ~150 ms at 40 FPS).
+const BRIGHTNESS_SLEW_STEP: u32 = ONE.div_ceil(6);
+
+fn slew_brightness(current: u32, target: u32) -> u32 {
+    if current < target {
+        current.saturating_add(BRIGHTNESS_SLEW_STEP).min(target)
+    } else if current > target {
+        current.saturating_sub(BRIGHTNESS_SLEW_STEP).max(target)
+    } else {
+        target
+    }
+}
+
+/// Scales every pixel in `src` by Q16 `level` into `dst`.
+fn scale_frame(src: &[Rgbw], dst: &mut [Rgbw], level: u32) {
+    if level == 0 {
+        for p in dst.iter_mut() {
+            *p = Rgbw::OFF;
+        }
+    } else if level >= ONE {
+        dst.copy_from_slice(src);
+    } else {
+        for (d, &s) in dst.iter_mut().zip(src.iter()) {
+            *d = scale(s, level);
+        }
+    }
+}
+
 fn read_pin(state_dir: &Path, pin: u32) -> String {
     fs::read_to_string(state_dir.join(format!("led-{pin}"))).unwrap_or_default()
+}
+
+fn read_brightness(state_dir: &Path) -> Option<f32> {
+    let raw = fs::read_to_string(state_dir.join("led-brightness")).ok()?;
+    parse_brightness(&raw)
 }
 
 fn main() {
@@ -452,16 +509,22 @@ fn main() {
     let mut last_sample = Instant::now() - SAMPLE_INTERVAL;
 
     let mut from_frame = [Rgbw::OFF; MAX_PIXELS];
-    let mut shown_frame = [Rgbw::OFF; MAX_PIXELS];
+    let mut unscaled_frame = [Rgbw::OFF; MAX_PIXELS];
     let mut target_frame = [Rgbw::OFF; MAX_PIXELS];
     let mut out_frame = [Rgbw::OFF; MAX_PIXELS];
+    let mut sent_frame = [Rgbw::OFF; MAX_PIXELS];
     let mut transition_since: Option<Instant> = None;
+    let mut current_brightness = brightness_to_q16(read_brightness(&state_dir).unwrap_or(1.0));
     let mut has_sent = false;
     let mut retry_after = Instant::now();
     let mut backoff = Duration::from_millis(500);
 
     loop {
         let tick_start = Instant::now();
+
+        let explicit_brightness = read_brightness(&state_dir);
+        let target_brightness = brightness_to_q16(explicit_brightness.unwrap_or(1.0));
+        current_brightness = slew_brightness(current_brightness, target_brightness);
 
         if tick_start.duration_since(last_sample) >= SAMPLE_INTERVAL {
             last_sample = tick_start;
@@ -474,7 +537,14 @@ fn main() {
             let next_mode = if let Some(frac) = parse_fraction(&vision_raw) {
                 candidate = None;
                 held = 0;
-                Mode::Vision(fraction_to_vision_level(frac))
+                // When PhotonVision writes `led-brightness`, master brightness already scales the
+                // output linearly; avoid double-scaling `pv.vision` against `led-13`'s PWM fraction.
+                let level = if explicit_brightness.is_some() {
+                    FULL_FILL
+                } else {
+                    fraction_to_vision_level(frac)
+                };
+                Mode::Vision(level)
             } else {
                 if hist.is_full() {
                     let want = hist.decode();
@@ -494,7 +564,7 @@ fn main() {
             };
 
             if next_mode != mode {
-                from_frame = shown_frame;
+                from_frame = unscaled_frame;
                 mode = next_mode;
                 mode_since = tick_start;
                 transition_since = Some(tick_start);
@@ -511,20 +581,26 @@ fn main() {
                 let raw_t = ((t_ms << 16) / u64::from(TRANSITION_MS)) as u32;
                 let eased = ease_in_out(raw_t);
                 for i in 0..count {
-                    out_frame[i] = blend(from_frame[i], target_frame[i], eased);
+                    unscaled_frame[i] = blend(from_frame[i], target_frame[i], eased);
                 }
             } else {
                 transition_since = None;
-                out_frame[..count].copy_from_slice(&target_frame[..count]);
+                unscaled_frame[..count].copy_from_slice(&target_frame[..count]);
             }
         } else {
-            out_frame[..count].copy_from_slice(&target_frame[..count]);
+            unscaled_frame[..count].copy_from_slice(&target_frame[..count]);
         }
 
-        let changed = !has_sent || out_frame[..count] != shown_frame[..count];
+        scale_frame(
+            &unscaled_frame[..count],
+            &mut out_frame[..count],
+            current_brightness,
+        );
+
+        let changed = !has_sent || out_frame[..count] != sent_frame[..count];
         if changed && tick_start >= retry_after {
             if ring.send(&out_frame[..count]) {
-                shown_frame[..count].copy_from_slice(&out_frame[..count]);
+                sent_frame[..count].copy_from_slice(&out_frame[..count]);
                 has_sent = true;
                 backoff = Duration::from_millis(500);
             } else {
@@ -750,5 +826,48 @@ mod tests {
         assert!(full.iter().all(|&p| p == Rgbw::new(178, 178, 178, 0)));
         assert!(half.iter().all(|&p| p == Rgbw::new(89, 89, 89, 0)));
         assert!(off.iter().all(|&p| p == Rgbw::OFF));
+    }
+
+    #[test]
+    fn master_brightness_parses_slews_and_scales_all_outputs() {
+        assert_eq!(parse_brightness(""), None);
+        assert_eq!(parse_brightness("not-a-number"), None);
+        assert_eq!(parse_brightness("0\n"), Some(0.0));
+        assert_eq!(parse_brightness("0.0000\n"), Some(0.0));
+        assert_eq!(parse_brightness("false"), Some(0.0));
+        assert_eq!(parse_brightness("true"), Some(1.0));
+        assert_eq!(parse_brightness("0.5000\n"), Some(0.5));
+        assert_eq!(parse_brightness("-0.2"), Some(0.0));
+        assert_eq!(parse_brightness("1.7"), Some(1.0));
+
+        // Slewing completes a full 0..100% sweep smoothly in 6 ticks (~150 ms at 40 FPS).
+        let mut level = 0u32;
+        for _ in 0..6 {
+            level = slew_brightness(level, ONE);
+        }
+        assert_eq!(level, ONE);
+        for _ in 0..6 {
+            level = slew_brightness(level, 0);
+        }
+        assert_eq!(level, 0);
+
+        let mut src = [Rgbw::OFF; 16];
+        let mut dst = [Rgbw::OFF; 16];
+        render_frame(Mode::Status(Status::Targets), 0, 16, &mut src);
+
+        scale_frame(&src, &mut dst, 0);
+        assert!(
+            dst.iter().all(|&p| p == Rgbw::OFF),
+            "0% turns ring completely off"
+        );
+
+        scale_frame(&src, &mut dst, brightness_to_q16(0.5));
+        assert!(
+            dst.iter().all(|&p| p == Rgbw::new(14, 70, 89, 0)),
+            "50% halves cyan breathing"
+        );
+
+        scale_frame(&src, &mut dst, ONE);
+        assert_eq!(dst, src, "100% leaves frame untouched");
     }
 }
