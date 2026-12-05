@@ -29,13 +29,15 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 #   calibration resolution dropdown fix, 3 JSON-only default calibrations)
 # + pv1515 re-pin (PV-REPIN-CHAIN: photon-styx on Styx b6296888, Eidos d6609a96, Lemnos 553b481c, the same Styx
 #   and Lemnos the image ships).
-ref = "ed52bffd40b1118bb8dfbea1f4cb39bed1fcca6d"
+# + pv1517 re-pin (round 3: photon-styx on Styx 5412e898, Eidos b8e26359, Lemnos 16b8e448, the Lemnos with
+#   indicator/1's brightness ceiling).
+ref = "b7128634210ba06c20684da824a75582ecebfe46"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
-# Eidos `next` at d6609a96 (the settled set of 2026-12-04: pinned to Styx b6296888, Lemnos 553b481c,
-# Daedalus 826cbeca, Orion 6dff3e2f).
-ref = "d6609a96304cbc1ab6465ae415fb7a2f7387c7f0"
+# Eidos `next` at b8e26359 (the round 3 set of 2026-12-05: pinned to Styx 5412e898, Lemnos 16b8e448,
+# Daedalus 826cbeca).
+ref = "b8e263599a19a57926ab2bf2d6864b86251c76b9"
 objects = true
 
 # Styx and Lemnos, the two other GitHub git dependencies of photon-styx (public repos), at the revs the port's Cargo.lock
@@ -44,12 +46,12 @@ objects = true
 # that the port's Cargo.lock names these three revs.
 [sources.styx]
 git = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "b62968881ed32a3474ae21a7cb5e9371cbf9d4db"
+ref = "5412e8987c15b4c8e6c2684274158ea6131d9e4a"
 objects = true
 
 [sources.lemnos]
 git = "https://github.com/Prometheus-Dynamics/Lemnos.git"
-ref = "553b481ccad9dc80d3da047a57df3d5704674313"
+ref = "16b8e448df469ce7b24dde1207049ecc1ed646fb"
 objects = true
 
 [sources.root]
