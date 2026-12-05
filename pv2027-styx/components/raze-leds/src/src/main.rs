@@ -395,7 +395,12 @@ impl LemnosRing {
     fn ensure_connected(&mut self) -> Option<(&mut (dyn Pixels + 'static), usize)> {
         if self.conn.is_none() {
             let client = Client::connect(&self.socket, "pv-leds-ring").ok()?;
-            let mut strip = client.open::<dyn Pixels>(&self.ring_name).ok()?;
+            // Prefer the layered `lights` indicator (`pixels/1` application layer) so `indicator/1`
+            // `locate` cleanly takes over the LED ring without fighting PhotonVision animations.
+            let mut strip = client
+                .open::<dyn Pixels>(&self.ring_name)
+                .or_else(|_| client.open::<dyn Pixels>("ring"))
+                .ok()?;
             let count = strip
                 .pixel_count()
                 .ok()
@@ -493,7 +498,7 @@ fn main() {
     let socket = PathBuf::from(
         env::var("PV_LEDS_SOCKET").unwrap_or_else(|_| "/run/lemnos/lemnosd.sock".into()),
     );
-    let ring_name = env::var("PV_LEDS_RING").unwrap_or_else(|_| "ring".into());
+    let ring_name = env::var("PV_LEDS_RING").unwrap_or_else(|_| "lights".into());
     let state_dir =
         PathBuf::from(env::var("PV_LEDS_STATE").unwrap_or_else(|_| "/run/photonvision-os".into()));
 
