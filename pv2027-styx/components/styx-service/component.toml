@@ -1,13 +1,13 @@
 # The Styx camera service (pv1496): one process per board holding every camera, answering PhotonVision's Styx
 # backend on /run/styx/control.sock and handing it frames on the camera's sockets there. Without it PV's backend
 # retries forever and has no camera (pv1495 on Raze #1). Specified by Styx (2026-11-30): the binary, the config, the
-# unit, the user and groups, and the ordering below are theirs.
+# unit and the ordering below are theirs; the user and group are raze-base's since HeliOS f71a9fb9.
 #
 # In the PV product, not raze-base: the service is board-generic, but this config (PV's manual exposure over the
 # service's 3A and tuning, the second ISP output at PV's pyramid size) is PhotonVision's.
 version = 1
 name = "styx-service"
-description = "the Styx camera service (styx-service), its config for PhotonVision, its unit and its user"
+description = "the Styx camera service (styx-service), its config for PhotonVision and its unit (it runs as raze-base's styx user)"
 
 [sources.src]
 git = "https://github.com/Prometheus-Dynamics/Styx.git"
@@ -54,17 +54,9 @@ from = { file = "files/styx-service.service" }
 to = "/usr/lib/systemd/system/styx-service.service"
 mode = "0644"
 
-# The service's user: its sockets are group styx, mode 660; lemnos: lemnosd's socket (/run/lemnos, 0750 lemnos).
-[[users]]
-name = "styx"
-uid = 951
-group = "styx"
-groups = ["lemnos"]
-home = "/"
-
-[[groups]]
-name = "styx"
-gid = 951
+# The service runs as the `styx` user and group (905, in lemnos and orion), which raze-base's styx-orion-bridge owns
+# (HeliOS f71a9fb9): not declared here. The bridge starts when this service's control socket,
+# /run/styx/control.sock (socket_dir in files/service.toml), appears.
 
 [[services]]
 unit = "styx-service.service"
