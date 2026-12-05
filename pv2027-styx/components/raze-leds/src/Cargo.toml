@@ -7,12 +7,12 @@ description = "Raze LED ring bridge for PhotonVision on Lemnos pixels/1"
 publish = false
 
 [dependencies]
-# Locked to the product's single Lemnos revision (ca72f3a4) for wire compatibility with lemnosd.
-lemnos-client = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "ca72f3a454632048f26acd398b256890858ad58f" }
-lemnos-contract-pixels = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "ca72f3a454632048f26acd398b256890858ad58f" }
+# Locked to the product's single Lemnos revision (1ac5bf97) for wire compatibility with lemnosd.
+lemnos-client = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "1ac5bf97fdc941a7f063ae7829381890c8761e70" }
+lemnos-contract-pixels = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "1ac5bf97fdc941a7f063ae7829381890c8761e70" }
 
 [dev-dependencies]
-lemnos-core = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "ca72f3a454632048f26acd398b256890858ad58f" }
+lemnos-core = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "1ac5bf97fdc941a7f063ae7829381890c8761e70" }
 
 [profile.release]
 opt-level = "z"
