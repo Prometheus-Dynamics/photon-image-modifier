@@ -31,13 +31,14 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 #   and Lemnos the image ships).
 # + pv1517 re-pin (round 3: photon-styx on Styx 5412e898, Eidos b8e26359, Lemnos 16b8e448, the Lemnos with
 #   indicator/1's brightness ceiling).
-ref = "b7128634210ba06c20684da824a75582ecebfe46"
+# + pv1518 re-pin (round 4: photon-styx on Styx c5a7d61e, Eidos 176f7ecb, Lemnos 12207369).
+ref = "479563017d970b0d6208f03fdfaf5ef4de12ce77"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
-# Eidos `next` at b8e26359 (the round 3 set of 2026-12-05: pinned to Styx 5412e898, Lemnos 16b8e448,
+# Eidos `next` at 176f7ecb (the round 4 set of 2026-12-05: pinned to Styx c5a7d61e, Lemnos 12207369,
 # Daedalus 826cbeca).
-ref = "b8e263599a19a57926ab2bf2d6864b86251c76b9"
+ref = "176f7ecb1852fdc17baffb63979be657ea4e9631"
 objects = true
 
 # Styx and Lemnos, the two other GitHub git dependencies of photon-styx (public repos), at the revs the port's Cargo.lock
@@ -46,12 +47,12 @@ objects = true
 # that the port's Cargo.lock names these three revs.
 [sources.styx]
 git = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "5412e8987c15b4c8e6c2684274158ea6131d9e4a"
+ref = "c5a7d61e70c7601e038db689b8dd124a31113b85"
 objects = true
 
 [sources.lemnos]
 git = "https://github.com/Prometheus-Dynamics/Lemnos.git"
-ref = "16b8e448df469ce7b24dde1207049ecc1ed646fb"
+ref = "122073698a287a29ca0b4e2e8cf8a3cc507bd6ec"
 objects = true
 
 [sources.root]
