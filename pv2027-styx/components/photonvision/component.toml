@@ -1,10 +1,10 @@
-# PhotonVision 2027 on the Styx backend, as the dev line's raze/photonvision-styx.toml ports it:
+# PhotonVision 2027 on the Styx backend:
 #   - the jar: PhotonVision's Gradle build with -PstyxBackend (the jar bundles libphotonstyx.so, the photon-styx
-#     crate, built by that Gradle task), PhotonVision's own build script (raze/scripts/build-photonvision-jar.sh),
-#     with Eidos patched in through EIDOS_PATH (the dev line's raze_styx_eidos_rev 094b9cae);
-#   - the unit and the Styx drop-in (PHOTONVISION_BACKEND=styx), as the dev line installs them;
+#     crate, built by that Gradle task), run offline by build/Makefile, with Eidos patched in through EIDOS_PATH
+#     from the Eidos source below;
+#   - the unit and the Styx drop-in (PHOTONVISION_BACKEND=styx);
 #   - the photonvision user, per raze-base's IMPORT.md (uid 950 in os/data-owners of the app product).
-# TBD: the PhotonVision commit (below; the dev line's d02b9083 is the OLD pin).
+# The PhotonVision commit is the `ref` below; the jar's version string is PV_VERSION in build/Makefile.
 version = 1
 name = "photonvision"
 description = "PhotonVision 2027, Styx + Eidos backend: the linuxarm64 jar with libphotonstyx.so bundled, its unit and drop-in, and its user"

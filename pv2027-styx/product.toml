@@ -1,8 +1,8 @@
 # PhotonVision 2027 on the Styx + Eidos backend (preset pv2027-styx), an app product on the Raze base OS.
 #
-# THE PIN (TBD): `extends` follows the Atlas submodule at `atlas/`, which is pinned at cd893ab8 for this draft
-# (devices/products/raze-base). The coordinator will send the clean raze-base SHA (raze-base and raze-bench split);
-# when it lands, move the `atlas/` checkout to that SHA and run `gaia lock` again. One place to change.
+# THE PIN: `extends` follows the HeliOS submodule at `atlas/` (HeliOS `devices/products/raze-base`); the submodule's
+# commit is the base OS this image is built on. To move the base: check out the new HeliOS commit in `atlas/`, run
+# `gaia lock` again, and commit both. One place to change. `scripts/build-image.sh` builds the image.
 version = 1
 name = "photonvision-pv2027-styx"
 description = "PhotonVision 2027 on the Styx + Eidos backend on the Raze base OS (raze-base): the PhotonVision jar with libphotonstyx.so, its unit and drop-in, and its user"

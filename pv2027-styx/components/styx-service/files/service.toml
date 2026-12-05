@@ -19,14 +19,14 @@ height = 800
 fps_milli = 60000
 exposure_us = 10000
 gain_milli = 1000
-# PV needs ISP outputs 0 and 1. aaa stays off (its default): PV sets exposure and gain over the control socket, and
-# the 3A loop would fight it.
+# PV needs ISP outputs 0 and 1.
 isp = "pisp"
 # Output 0: PV detects on its luma, at full size.
 isp_format = "NV12"
 # Output 1: PV's pyramid level (aspect-preserving width 640: 1280x800->640x400, 1280x720->640x360, 640x400->640x400).
 isp_second = "NV12:640x0"
-# Real-hardware Raze #1 OV9782 tuning (ColorChecker 24 + Opple Light Master III + dark 1x):
-# runs AWB + CCM + black level + noise from /etc/styx/tuning/ov9782.toml while PV's manual exposure/gain overrides AE.
+# aaa is on: the service runs AWB, CCM, black level and noise from /etc/styx/tuning/ov9782.toml (measured on real
+# hardware: ColorChecker 24 + Opple Light Master III + dark 1x), while PV's manual exposure and gain, set over the
+# control socket, override AE.
 aaa = true
 tuning = "ov9782.toml"

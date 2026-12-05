@@ -3,8 +3,8 @@
 # retries forever and has no camera (pv1495 on Raze #1). Specified by Styx (2026-11-30): the binary, the config, the
 # unit, the user and groups, and the ordering below are theirs.
 #
-# In the PV product, not raze-base: the service is board-generic, but this config (manual exposure, aaa off, the
-# second ISP output at PV's pyramid size) is PhotonVision's, and nothing else on the Raze uses cameras yet.
+# In the PV product, not raze-base: the service is board-generic, but this config (PV's manual exposure over the
+# service's 3A and tuning, the second ISP output at PV's pyramid size) is PhotonVision's.
 version = 1
 name = "styx-service"
 description = "the Styx camera service (styx-service), its config for PhotonVision, its unit and its user"
