@@ -11,8 +11,8 @@ description = "the Styx camera service (styx-service), its config for PhotonVisi
 
 [sources.src]
 git = "https://github.com/Prometheus-Dynamics/Styx.git"
-# Synced Styx `next` at c16a45d3 (120 FPS SIMD JPEG, 640x400 mode-switch 3A/ISP fix, full 3A controls, data-driven test_pattern labels).
-ref = "c16a45d33f81a17ccecf0a572879c397d5fcd110"
+# Styx `next` at b6296888 (the settled set of 2026-12-04), the same Styx photon-styx in the jar is built against.
+ref = "b62968881ed32a3474ae21a7cb5e9371cbf9d4db"
 
 # musl, static, as the image's other Rust components: styx-service links no C library and opens none at run time
 # (Styx, 2026-11-30).

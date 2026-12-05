@@ -23,14 +23,15 @@
 #   GAIA_STORE, TMPDIR       read by gaia itself (the content store; scratch space)
 #   GAIA_JOBS                --jobs (default 16)
 #   PV_IMAGE_SERIES          the version before the image number (default 2027.0.0-beta)
-#   PV_GIT_MIRRORS           a directory holding photonvision.git and eidos.git, clones on this machine that gaia
-#                            asks before the remote (--git-local); optional
+#   PV_GIT_LOCAL             clones on this machine that gaia asks before the remote, as space-separated
+#                            URL=PATH pairs (each becomes a --git-local); optional. Eidos is private, so a
+#                            sandboxed step can only take it from such a clone.
 #   PV_BUILD_OUT             where the metadata file is written (default: output/ at the top of this repo)
 #   ATLAS_BENCH_SEED_FILE    the signing key's seed file and its public key; both required for a build
 #   ATLAS_BENCH_PUBKEY_FILE
 #
-# The product is named `./product.toml`, not `product.toml`: with a bare file name this Gaia writes the checkout's
-# absolute path into the lock's raze-base.os.downloads digest, and the lock then matches in that one directory only.
+# The product is named `./product.toml`: a Gaia before 513ea502 given a bare `product.toml` wrote the checkout's
+# absolute path into the lock's raze-base.os.downloads digest, and that lock matched in one directory only.
 #
 # beta.1514, as built on 2026-12-04 and staged as photonvision-pv2027-styx-beta.1514-9ca12470.flash:
 #   scripts/build-image.sh 1514      with Gaia 2c9ff1c8 and HeliOS 9ca12470 in atlas/ (the same gaia build command,
@@ -92,12 +93,9 @@ EOF
 )"
 
 git_local=()
-if [ -n "${PV_GIT_MIRRORS:-}" ]; then
-  git_local=(
-    --git-local "https://github.com/Prometheus-Dynamics/photonvision.git=$PV_GIT_MIRRORS/photonvision.git"
-    --git-local "https://github.com/Prometheus-Dynamics/Eidos.git=$PV_GIT_MIRRORS/eidos.git"
-  )
-fi
+for pair in ${PV_GIT_LOCAL:-}; do
+  git_local+=(--git-local "$pair")
+done
 
 lock_cmd=("$gaia" lock ./product.toml --check "${git_local[@]}")
 build_cmd=(

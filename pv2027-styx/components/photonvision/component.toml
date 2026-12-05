@@ -26,14 +26,16 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 #   clean calibration exit, fisheye FOV & uncertainty NaN fixes, Restart Software & Reboot Device)
 # + pv1512 beta fixes (outlier-trimmed calibration solve, Eidos 71106b3c, OV9782 camera name +
 #   legacy config migration, stale-bundle auto-reload & Plotly error guard, getCalibImages DTO,
-#   calibration resolution dropdown fix, 3 JSON-only default calibrations).
-ref = "0e3e20b19531d40d5b2bbaf42b2651aa7c4ce88d"
+#   calibration resolution dropdown fix, 3 JSON-only default calibrations)
+# + pv1515 re-pin (PV-REPIN-CHAIN: photon-styx on Styx b6296888, Eidos d6609a96, Lemnos 553b481c, the same Styx
+#   and Lemnos the image ships).
+ref = "ed52bffd40b1118bb8dfbea1f4cb39bed1fcca6d"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
-# Synced Eidos `next` at 71106b3c (2x-downsampled high-res ArUco + zero-extrapolation ChArUco corners,
-# pinned to Styx 4e90ca47, Daedalus a98ae944, Lemnos c2950b2a).
-ref = "71106b3cdee7c32d445983e3e072e0428bdde986"
+# Eidos `next` at d6609a96 (the settled set of 2026-12-04: pinned to Styx b6296888, Lemnos 553b481c,
+# Daedalus 826cbeca, Orion 6dff3e2f).
+ref = "d6609a96304cbc1ab6465ae415fb7a2f7387c7f0"
 objects = true
 
 # Styx and Lemnos, the two other GitHub git dependencies of photon-styx (public repos), at the revs the port's Cargo.lock
@@ -42,12 +44,12 @@ objects = true
 # that the port's Cargo.lock names these three revs.
 [sources.styx]
 git = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "4e90ca47c30ae40d8e9b8125b70ff52b722fd7c7"
+ref = "b62968881ed32a3474ae21a7cb5e9371cbf9d4db"
 objects = true
 
 [sources.lemnos]
 git = "https://github.com/Prometheus-Dynamics/Lemnos.git"
-ref = "c2950b2afa64e0e07f70e887ff63ff65bd7d6eef"
+ref = "553b481ccad9dc80d3da047a57df3d5704674313"
 objects = true
 
 [sources.root]
