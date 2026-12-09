@@ -27,9 +27,9 @@ PNPM := node $(DEPS)/pnpm/dist/pnpm.mjs
 GRADLE_HOME := $(CURDIR)/gradle-home
 GRADLE_DIST_SHA256 := 2ab2958f2a1e51120c326cad6f385153bb11ee93b3c216c5fccebfdfbb7ec6cb
 # The git revs the port's Cargo.lock records (checked by the cargo rule); they match the component's [sources].
-EIDOS_REV := 7f5d8575cdedf2015ac1c1009f723eca24444cca
-STYX_REV := 93bf85990c3453546612c478c6bb869095dcda8f
-LEMNOS_REV := 320433ce8b002c780aede949fd2c3c440158d950
+EIDOS_REV := 13bd9366112592e639d4884d8ef0eb3f77137a5a
+STYX_REV := e5f697e2f8789c2a0dd12459f62d3cf5a9f84337
+LEMNOS_REV := 79ad3f3c539b2bc716cdc4b8df5d3f8b85b2a479
 
 all: $(OUT)/maven $(OUT)/wrapper $(OUT)/toolchain $(OUT)/vendor $(OUT)/pnpm-store $(OUT)/docs-html
 
@@ -91,7 +91,7 @@ $(OUT)/vendor:
 	# Cargo gets no network in the jar build. `cargo vendor --locked` writes every crate Cargo.lock names (registry
 	# crates and the git sources) into vendor/, and prints the source-replacement config for it. Vendor depends only on
 	# Cargo.lock, not on the registry's state, so it is the same tree every run. The git sources are fetched through
-	# insteadOf (GIT_CONFIG_*), with no credentials; Eidos is a private repo and the sandbox has none.
+	# insteadOf (GIT_CONFIG_*) from the sources Gaia fetched, with no credentials.
 	# The port's Cargo.lock must name exactly these revs, or the objects would not be the ones it records.
 	grep -q 'Eidos.git?rev=$(EIDOS_REV)#' $(PV)/photon-styx/Cargo.lock
 	grep -q 'Styx.git?rev=$(STYX_REV)#' $(PV)/photon-styx/Cargo.lock

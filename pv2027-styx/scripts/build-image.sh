@@ -23,9 +23,6 @@
 #   GAIA_STORE, TMPDIR       read by gaia itself (the content store; scratch space)
 #   GAIA_JOBS                --jobs (default 16)
 #   PV_IMAGE_SERIES          the version before the image number (default 2027.0.0-beta)
-#   PV_GIT_LOCAL             clones on this machine that gaia asks before the remote, as space-separated
-#                            URL=PATH pairs (each becomes a --git-local); optional. Eidos is private, so a
-#                            sandboxed step can only take it from such a clone.
 #   PV_BUILD_OUT             where the metadata file is written (default: output/ at the top of this repo)
 #   ATLAS_BENCH_SEED_FILE    the signing key's seed file and its public key; both required for a build
 #   ATLAS_BENCH_PUBKEY_FILE
@@ -92,12 +89,7 @@ metadata_json="$(
 EOF
 )"
 
-git_local=()
-for pair in ${PV_GIT_LOCAL:-}; do
-  git_local+=(--git-local "$pair")
-done
-
-lock_cmd=("$gaia" lock ./product.toml --check "${git_local[@]}")
+lock_cmd=("$gaia" lock ./product.toml --check)
 build_cmd=(
   "$gaia" build ./product.toml --jobs "${GAIA_JOBS:-16}"
   --setting "raze-base.version=$version"
@@ -105,7 +97,6 @@ build_cmd=(
   --input "image-metadata=$metadata"
   --recipes "$recipes"
   --tool "python=$python"
-  "${git_local[@]}"
 )
 
 if [ "$print_only" -eq 1 ]; then
