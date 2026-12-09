@@ -39,7 +39,9 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 # + pv1523 re-pin (round 11: photon-styx on Styx f515855b, Eidos aeeeee40, Lemnos 67152c12).
 # + pv1524 re-pin (2026-12-09 dev heads: photon-styx on Styx e5f697e2, Eidos 13bd9366, Lemnos 79ad3f3c through Styx;
 #   calibration preview on the full frame, calibration wording).
-ref = "f7269dea2cc131df50eb9701792f014801a57111"
+# + pv1525 (photon-styx f69a897e: the calibration preview detects on the 640x400 level first, the full frame only when
+#   the level sees markers but no board, every 16th frame when it sees nothing, and while the full frame holds the board).
+ref = "f69a897ee4d539f146d570fa18b59b1ea2e38af5"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
