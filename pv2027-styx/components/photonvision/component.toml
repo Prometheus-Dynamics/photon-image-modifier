@@ -41,7 +41,9 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 #   calibration preview on the full frame, calibration wording).
 # + pv1525 (photon-styx f69a897e: the calibration preview detects on the 640x400 level first, the full frame only when
 #   the level sees markers but no board, every 16th frame when it sees nothing, and while the full frame holds the board).
-ref = "f69a897ee4d539f146d570fa18b59b1ea2e38af5"
+# + pv1526 (photon-client 53b442bf: the calibration controls show only once the backend reports calibration mode; a
+#   start that was not sent or not taken is logged and shown; 779e928b formats InputTab.vue).
+ref = "779e928b5f763780752adae9841396cfd0fc7c58"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
