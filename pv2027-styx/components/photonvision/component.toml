@@ -43,7 +43,8 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 #   the level sees markers but no board, every 16th frame when it sees nothing, and while the full frame holds the board).
 # + pv1526 (photon-client 53b442bf: the calibration controls show only once the backend reports calibration mode; a
 #   start that was not sent or not taken is logged and shown; 779e928b formats InputTab.vue).
-ref = "779e928b5f763780752adae9841396cfd0fc7c58"
+# + be2b6c2d aligns Styx corners and poses with the printed AprilTag frame for Eidos 13bd9366.
+ref = "be2b6c2dee60fe07e1ce2f5a56bca86b7f8bbca6"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
