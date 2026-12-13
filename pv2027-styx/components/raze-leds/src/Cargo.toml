@@ -7,14 +7,13 @@ description = "Raze LED ring bridge for PhotonVision on Lemnos pixels/1"
 publish = false
 
 [dependencies]
-# Locked to the Lemnos the base OS builds lemnosd from (6716ee04, HeliOS dc9b9d44) for wire compatibility with lemnosd.
-# styx-service and photon-styx take Lemnos 79ad3f3c through Styx e5f697e2: the same Styx-to-lemnosd pairing HeliOS
-# dc9b9d44 ships (79ad3f3c is an ancestor of 6716ee04).
-lemnos-client = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "6716ee047143f4bc9b7e794918f0c5d2f05d5c36" }
-lemnos-contract-pixels = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "6716ee047143f4bc9b7e794918f0c5d2f05d5c36" }
+# Match the LED client to lemnosd 3b392afd in the HeliOS 0221d45d base.
+# The camera service and photon-styx use Lemnos 71efcfbe through Styx 035996da.
+lemnos-client = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "3b392afd3b26a36fd56cc58fcb1b9d0cf9602279" }
+lemnos-contract-pixels = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "3b392afd3b26a36fd56cc58fcb1b9d0cf9602279" }
 
 [dev-dependencies]
-lemnos-core = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "6716ee047143f4bc9b7e794918f0c5d2f05d5c36" }
+lemnos-core = { git = "https://github.com/Prometheus-Dynamics/Lemnos.git", rev = "3b392afd3b26a36fd56cc58fcb1b9d0cf9602279" }
 
 [profile.release]
 opt-level = "z"

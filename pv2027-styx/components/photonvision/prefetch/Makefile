@@ -18,6 +18,7 @@
 # cache (/deps/photonvision/.gradle/...)", "Could not create problems-report directory '/deps/photonvision/build/reports/...'").
 # pnpm writes a temporary lockfile into the project ("[EROFS] EROFS: read-only file system, open
 # '/deps/photonvision/.pnpm-lock.yaml.*.tmp'"), so it fetches from a copy too.
+# Gaia can supply read-only source trees. Restore owner write access only on the scratch copies.
 # Source copies exclude node_modules and .gradle: per-machine state, not inputs.
 OUT ?= /work/out
 DEPS ?= /deps
@@ -27,9 +28,9 @@ PNPM := node $(DEPS)/pnpm/dist/pnpm.mjs
 GRADLE_HOME := $(CURDIR)/gradle-home
 GRADLE_DIST_SHA256 := 2ab2958f2a1e51120c326cad6f385153bb11ee93b3c216c5fccebfdfbb7ec6cb
 # The git revs the port's Cargo.lock records (checked by the cargo rule); they match the component's [sources].
-EIDOS_REV := 13bd9366112592e639d4884d8ef0eb3f77137a5a
-STYX_REV := e5f697e2f8789c2a0dd12459f62d3cf5a9f84337
-LEMNOS_REV := 79ad3f3c539b2bc716cdc4b8df5d3f8b85b2a479
+EIDOS_REV := 6cf06839a9814ad2dd126d564816c83c66c518e7
+STYX_REV := 035996da5803793174862cfb958727c8f07e9e8c
+LEMNOS_REV := 71efcfbe5d10c758637cf7bc299c05830d40e28f
 
 all: $(OUT)/maven $(OUT)/wrapper $(OUT)/toolchain $(OUT)/vendor $(OUT)/pnpm-store $(OUT)/docs-html
 
@@ -37,7 +38,7 @@ all: $(OUT)/maven $(OUT)/wrapper $(OUT)/toolchain $(OUT)/vendor $(OUT)/pnpm-stor
 # from the port's pinned docs/requirements.txt (exact versions) into a venv, then exported. The build copies it into place.
 $(OUT)/docs-html:
 	venv=$$(mktemp -d $(CURDIR)/sphinx-venv.XXXX) && python3 -m venv $$venv && $$venv/bin/pip install --quiet --disable-pip-version-check -r $(PV)/docs/requirements.txt && \
-	src=$$(mktemp -d $(CURDIR)/docs-src.XXXX) && cp -a $(PV)/docs/. $$src/ && cd $$src && make html SPHINXBUILD=$$venv/bin/sphinx-build SPHINXOPTS="--keep-going -q" && \
+	src=$$(mktemp -d $(CURDIR)/docs-src.XXXX) && cp -a $(PV)/docs/. $$src/ && chmod -R u+w $$src && cd $$src && make html SPHINXBUILD=$$venv/bin/sphinx-build SPHINXOPTS="--keep-going -q" && \
 	mkdir -p $@ && cp -a $$src/build/html/. $@/ && rm -rf $@/.doctrees $@/.buildinfo $@/_sources
 # .buildinfo carries Sphinx's config hash, which varies between runs of the same inputs (it differed in a
 # rebuild: b1855386 vs fc13080b, the only differing file); .doctrees and _sources are not served. Only the HTML ships.
@@ -52,7 +53,7 @@ $(GRADLE_HOME)/.ran:
 	# against the pinned sha256 (the one services.gradle.org publishes). The wrapper's own copy is not checked.
 	curl -sSfL -o $(CURDIR)/gradle-9.4.1-bin.zip https://services.gradle.org/distributions/gradle-9.4.1-bin.zip
 	test "$$(sha256sum $(CURDIR)/gradle-9.4.1-bin.zip | cut -d' ' -f1)" = "$(GRADLE_DIST_SHA256)"
-	mkdir -p $(CURDIR)/pv && tar --exclude=node_modules --exclude=.gradle -C $(PV) -cf - . | tar -C $(CURDIR)/pv -xf -
+	mkdir -p $(CURDIR)/pv && tar --mode=u+w --exclude=node_modules --exclude=.gradle -C $(PV) -cf - . | tar -C $(CURDIR)/pv -xf -
 	# 1. Install the WPILib toolchain (a real run: it is needed on disk).
 	cd $(CURDIR)/pv && GRADLE_USER_HOME=$(GRADLE_HOME) ./gradlew --no-daemon --project-cache-dir $(CURDIR)/project-cache \
 		-I $(SRC)/resolve-all.gradle -PArchOverride=linuxarm64 -PstyxBackend=true installArm64Toolchain
@@ -98,7 +99,7 @@ $(OUT)/vendor:
 	grep -q 'Lemnos.git?rev=$(LEMNOS_REV)#' $(PV)/photon-styx/Cargo.lock
 	# Vendor runs in a writable copy, so a lock that would have to change fails here (the diff below shows it); the
 	# port's Cargo.lock is not written.
-	mkdir -p $(CURDIR)/pvc && tar --exclude=node_modules --exclude=.gradle -C $(PV) -cf - . | tar -C $(CURDIR)/pvc -xf -
+	mkdir -p $(CURDIR)/pvc && tar --mode=u+w --exclude=node_modules --exclude=.gradle -C $(PV) -cf - . | tar -C $(CURDIR)/pvc -xf -
 	cd $(CURDIR)/pvc && CARGO_HOME=$(CURDIR)/cargo-scratch CARGO_NET_GIT_FETCH_WITH_CLI=true CARGO_NET_RETRY=0 \
 		GIT_CONFIG_COUNT=3 \
 		GIT_CONFIG_KEY_0=url.file://$(DEPS)/eidos.git.insteadOf GIT_CONFIG_VALUE_0=https://github.com/Prometheus-Dynamics/Eidos.git \

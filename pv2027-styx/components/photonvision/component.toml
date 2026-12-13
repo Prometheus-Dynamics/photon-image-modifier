@@ -1,7 +1,6 @@
 # PhotonVision 2027 on the Styx backend:
 #   - the jar: PhotonVision's Gradle build with -PstyxBackend (the jar bundles libphotonstyx.so, the photon-styx
-#     crate, built by that Gradle task), run offline by build/Makefile, with Eidos patched in through EIDOS_PATH
-#     from the Eidos source below;
+#     crate, built by that Gradle task), run offline by build/Makefile from the vendored dependencies below.
 #   - the unit and the Styx drop-in (PHOTONVISION_BACKEND=styx);
 #   - the photonvision user, per raze-base's IMPORT.md (uid 950 in os/data-owners of the app product).
 # The PhotonVision commit is the `ref` below; the jar's version string is PV_VERSION in build/Makefile.
@@ -44,26 +43,25 @@ git = "https://github.com/Prometheus-Dynamics/photonvision.git"
 # + pv1526 (photon-client 53b442bf: the calibration controls show only once the backend reports calibration mode; a
 #   start that was not sent or not taken is logged and shown; 779e928b formats InputTab.vue).
 # + be2b6c2d aligns Styx corners and poses with the printed AprilTag frame for Eidos 13bd9366.
-ref = "be2b6c2dee60fe07e1ce2f5a56bca86b7f8bbca6"
+# + 3a3ebd7b uses Eidos 6cf06839 printed corners and Styx 035996da capture timing and colour.
+ref = "3a3ebd7bf0429433379df480c2d8ed2fae33e3a9"
 
 [sources.eidos]
 git = "https://github.com/Prometheus-Dynamics/Eidos.git"
-# Eidos `dev` at 13bd9366 (the 2026-12-09 set; it pins Styx e5f697e2, the Styx below).
-ref = "13bd9366112592e639d4884d8ef0eb3f77137a5a"
+# Eidos dev 6cf06839 pins the same Styx 035996da and Lemnos 71efcfbe as the fork.
+ref = "6cf06839a9814ad2dd126d564816c83c66c518e7"
 objects = true
 
-# Styx and Lemnos, the two other GitHub git dependencies of photon-styx (all three are public repos), at the revs the port's Cargo.lock
-# records. Gaia fetches them; the prefetch's cargo fetch and the jar build patch them in from /deps/styx and /deps/lemnos,
-# so Cargo does no git access in the sandbox. The prefetch Makefile checks
-# that the port's Cargo.lock names these three revs.
+# Gaia supplies the locked Git objects for the fork's three dependencies.
+# The prefetch vendors them using local URL rewrites. The jar build uses the vendor tree offline.
 [sources.styx]
 git = "https://github.com/Prometheus-Dynamics/Styx.git"
-ref = "e5f697e2f8789c2a0dd12459f62d3cf5a9f84337"
+ref = "035996da5803793174862cfb958727c8f07e9e8c"
 objects = true
 
 [sources.lemnos]
 git = "https://github.com/Prometheus-Dynamics/Lemnos.git"
-ref = "79ad3f3c539b2bc716cdc4b8df5d3f8b85b2a479"
+ref = "71efcfbe5d10c758637cf7bc299c05830d40e28f"
 objects = true
 
 [sources.root]

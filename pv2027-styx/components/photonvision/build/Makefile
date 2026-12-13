@@ -55,15 +55,14 @@ $(GRADLE_HOME)/.ready: $(CURDIR)/offline-repo.gradle
 # toolchain, the JNI chain was disabled, and shadowJar with it.
 # pnpm (in the client build) must not prompt for node_modules removal: CI=true; node_modules is not copied.
 export CI := true
-# The version the jar reports (PhotonVersion.versionString, PV's General page). The source here has no .git (Gaia's
-# git source is a tree), so photonVersionFromGit finds nothing and the jar said "dev-unknown" (pv1495). It is PV's
-# own dev scheme for this source's commit: <next release>-dev.<git rev-list --count>+<sha8>, as Styx's build of the
-# same commit printed. Change it with the photonvision ref in component.toml.
-PV_VERSION := 2027.0.0-beta.2464+be2b6c2d
+# Gaia gives the jar a tree without Git history. Keep the image's beta series,
+# the pinned fork commit's git rev-list --count, and its first eight SHA digits.
+PV_VERSION := 2027.0.0-beta.2466+3a3ebd7b
 $(OUT)/photonvision-linuxarm64.jar: $(GRADLE_HOME)/.ready
 	mkdir -p $(OUT)
 	mkdir -p $(CURDIR)/pv
-	cd $(PV) && tar --exclude=node_modules --exclude=.gradle -cf - . | tar -C $(CURDIR)/pv -xf -
+	# Restore owner write access on the scratch copy even when Gaia supplies a read-only tree.
+	cd $(PV) && tar --mode=u+w --exclude=node_modules --exclude=.gradle -cf - . | tar -C $(CURDIR)/pv -xf -
 	# The docs built in the prefetch (Sphinx, pinned): the port's build.gradle bundles docs/build/html when it exists.
 	mkdir -p $(CURDIR)/pv/docs/build && cp -a $(PREFETCH)/docs-html $(CURDIR)/pv/docs/build/html
 	cd $(CURDIR)/pv && GRADLE_USER_HOME=$(GRADLE_HOME) ./gradlew --offline --no-daemon --project-cache-dir $(CURDIR)/project-cache \
